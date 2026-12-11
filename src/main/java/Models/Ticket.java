@@ -10,5 +10,24 @@ public class Ticket {
     private LocalDateTime heureArrivee;
     private String statut;
 
+    public String getNumero() {
+        return numero;
+    }
+
+    public Citoyen getCitoyen() {
+        return citoyen;
+    }
+
+    public Service getService() {
+        return service;
+    }
+
+    public LocalDateTime getHeureArrivee() {
+        return heureArrivee;
+    }
+
+    public String getStatut() {
+        return statut;
+    }
 
 }
