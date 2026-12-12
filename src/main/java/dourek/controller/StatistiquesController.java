@@ -1,7 +1,7 @@
 package dourek.controller;
 
 
-import dourek.Statistiques;
+import dourek.model.statistique.Statistiques;
 
 import java.util.Map;
 

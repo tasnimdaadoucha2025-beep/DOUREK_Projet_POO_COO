@@ -1,5 +1,4 @@
-package dourek;
-
+package dourek.model.statistique;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.LinkedHashMap;

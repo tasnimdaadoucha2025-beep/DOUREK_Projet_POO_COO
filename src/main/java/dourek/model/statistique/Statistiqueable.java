@@ -1,5 +1,4 @@
-package dourek;
-
+package dourek.model.statistique;
 import java.util.Map;
 
 public interface Statistiqueable {//Contrat pour toute classe capable de fournir des indicateurs statistiques
