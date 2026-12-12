@@ -1,0 +1,1 @@
+package dourek.model.notification;
