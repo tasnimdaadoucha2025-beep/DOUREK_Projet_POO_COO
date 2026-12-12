@@ -11,6 +11,8 @@ import java.util.List;
 import java.util.Map;
 
 public class FileAttente implements Statistiqueable {
+    private static final int DUREE_MOYENNE_PAR_DEFAUT = 5;
+
     private final List<Ticket> tickets;
     private int totalTicketsTraites;
 
@@ -54,6 +56,30 @@ public class FileAttente implements Statistiqueable {
         );
     }
 
+    public int getPosition(Ticket t) {
+        if (t == null) {
+            return -1;
+        }
+        trierParPriorite();
+        int index = tickets.indexOf(t);
+        return index == -1 ? -1 : index + 1;
+    }
+
+    public int estimerAttente(Ticket t) {
+        return estimerAttente(t, DUREE_MOYENNE_PAR_DEFAUT, 1);
+    }
+
+    public int estimerAttente(Ticket t, int dureeMoyenneMinutes, int nbGuichetsOuverts) {
+        int position = getPosition(t);
+        if (position <= 0) {
+            return -1;
+        }
+        int personnesDevant = position - 1;
+        int duree = Math.max(1, dureeMoyenneMinutes);
+        int guichets = Math.max(1, nbGuichetsOuverts);
+        return (int) Math.ceil((double) (personnesDevant * duree) / guichets);
+    }
+
     public int taille() {
         return tickets.size();
     }
@@ -72,6 +98,23 @@ public class FileAttente implements Statistiqueable {
 
     @Override
     public Map<String, Double> genererIndicateurs() {
-        return new HashMap<>();
+        Map<String, Double> indicateurs = new HashMap<>();
+        indicateurs.put("tailleFile", (double) tickets.size());
+        indicateurs.put("ticketsTraites", (double) totalTicketsTraites);
+
+        double prioriteMax = tickets.stream()
+                .mapToDouble(Ticket::calculerPriorite)
+                .max()
+                .orElse(0.0);
+        indicateurs.put("prioriteMax", prioriteMax);
+
+        double attenteMoyenne = tickets.isEmpty() ? 0.0 :
+                tickets.stream()
+                        .mapToInt(this::estimerAttente)
+                        .average()
+                        .orElse(0.0);
+        indicateurs.put("tempsAttenteEstimeMoyen", attenteMoyenne);
+
+        return indicateurs;
     }
 }
