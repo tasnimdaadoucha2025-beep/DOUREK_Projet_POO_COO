@@ -5,15 +5,18 @@ import dourek.Statistiqueable;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
 public class FileAttente implements Statistiqueable {
     private final List<Ticket> tickets;
+    private int totalTicketsTraites;
 
     public FileAttente() {
         this.tickets = new ArrayList<>();
+        this.totalTicketsTraites = 0;
     }
 
     public void ajouter(Ticket t) {
@@ -28,7 +31,27 @@ public class FileAttente implements Statistiqueable {
             return null;
         }
         trierParPriorite();
+        totalTicketsTraites++;
         return tickets.remove(0);
+    }
+
+    public Ticket consulterSuivant() {
+        if (tickets.isEmpty()) {
+            return null;
+        }
+        trierParPriorite();
+        return tickets.get(0);
+    }
+
+    public boolean retirerTicket(Ticket t) {
+        return tickets.remove(t);
+    }
+
+    public void trierParPriorite() {
+        tickets.sort(
+                Comparator.comparingDouble(Ticket::calculerPriorite).reversed()
+                        .thenComparing(Ticket::getHeureArrivee, Comparator.nullsLast(Comparator.naturalOrder()))
+        );
     }
 
     public int taille() {
@@ -39,12 +62,12 @@ public class FileAttente implements Statistiqueable {
         return tickets.isEmpty();
     }
 
-    public List<Ticket> getTickets() {
-        return Collections.unmodifiableList(tickets);
+    public int getTotalTicketsTraites() {
+        return totalTicketsTraites;
     }
 
-    public void trierParPriorite() {
-        // Sera implémenté à l'étape suivante
+    public List<Ticket> getTickets() {
+        return Collections.unmodifiableList(tickets);
     }
 
     @Override
