@@ -1,6 +1,5 @@
 package Service;
 
-import Model.Ticket;
 import dourek.Statistiqueable;
 
 import java.util.ArrayList;

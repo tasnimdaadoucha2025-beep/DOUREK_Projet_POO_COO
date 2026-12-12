@@ -1,6 +1,5 @@
 package dourek;
 
-import Model.Ticket;
 import Service.FileAttente;
 import javafx.application.Application;
 import javafx.beans.property.SimpleStringProperty;
