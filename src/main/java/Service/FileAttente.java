@@ -108,11 +108,10 @@ public class FileAttente implements Statistiqueable {
                 .orElse(0.0);
         indicateurs.put("prioriteMax", prioriteMax);
 
-        double attenteMoyenne = tickets.isEmpty() ? 0.0 :
-                tickets.stream()
-                        .mapToInt(this::estimerAttente)
-                        .average()
-                        .orElse(0.0);
+        double attenteMoyenne = new ArrayList<>(tickets).stream()
+                .mapToInt(this::estimerAttente)
+                .average()
+                .orElse(0.0);
         indicateurs.put("tempsAttenteEstimeMoyen", attenteMoyenne);
 
         return indicateurs;
