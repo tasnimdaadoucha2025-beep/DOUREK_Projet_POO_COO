@@ -5,6 +5,7 @@ import dourek.model.utilisateur.Citoyen;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public abstract class Ticket {
     protected String numero;
@@ -12,15 +13,17 @@ public abstract class Ticket {
     protected Service service;
     protected LocalDateTime dateCreation;
     protected LocalDate dateArrivee;
+    protected LocalTime heureArrivee;
     protected StatutTicket statut;
 
     public Ticket(String numero, Citoyen citoyen, Service service,
-                  LocalDateTime dateCreation, LocalDate dateArrivee, String statut) {
+                  LocalDateTime dateCreation, LocalDate dateArrivee, LocalTime heureArrivee, String statut) {
         this.numero = numero;
         this.citoyen = citoyen;
         this.service = service;
         this.dateCreation = dateCreation;
         this.dateArrivee = dateArrivee;
+        this.heureArrivee = heureArrivee;
         this.statut = StatutTicket.valueOf(statut);
     }
 
@@ -30,6 +33,7 @@ public abstract class Ticket {
     public Service getService() { return service; }
     public LocalDateTime getDateCreation() { return dateCreation; }
     public LocalDate getDateArrivee() { return dateArrivee; }
+    public LocalTime getHeureArrivee() { return heureArrivee; }
     public StatutTicket getStatut() { return statut; }
 
     public abstract double calculerPriorite();

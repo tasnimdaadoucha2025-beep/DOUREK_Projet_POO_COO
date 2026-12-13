@@ -32,6 +32,22 @@ public class ServiceTicket {
 
         try (Connection con = DatabaseConnection.getConnection()) {
 
+            // 0-Refuser si ce citoyen a déjà un ticket actif
+            String sqlDeja="SELECT COUNT(*) FROM ticket " + "WHERE citoyenId = ? AND serviceId = ? AND dateArrivee = ? "
+                    + "AND statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS')";
+            try (PreparedStatement ps=con.prepareStatement(sqlDeja)) {
+                ps.setInt(1,citoyen.getId());
+                ps.setInt(2,service.getId());
+                ps.setString(3,dateArrivee.toString());
+                try (ResultSet rs=ps.executeQuery()) {
+                    if (rs.next() && rs.getInt(1)>0) {
+                        throw new IllegalStateException(
+                                "Vous avez déjà un ticket pour ce service à cette date.");
+                    }
+                }
+            }
+
+
             // 1-Compter les tickets déjà pris ce jour-là pour ce service
             String sqlCompte="SELECT COUNT(*) FROM ticket WHERE serviceId = ? AND dateArrivee = ?";
             int dejaPris=0;
@@ -52,8 +68,8 @@ public class ServiceTicket {
             // 3-L'enregistrer dans la table
             String sqlInsert = """
                 INSERT INTO ticket
-                (numero, dateCreation, dateArrivee, statut, citoyenId, serviceId)
-                VALUES (?, ?, ?, ?, ?, ?)
+                (numero, dateCreation, dateArrivee, statut, citoyenId, serviceId, guichetId)
+                VALUES (?, ?, ?, ?, ?, ?, ?)
                 """;
             try (PreparedStatement ps = con.prepareStatement(sqlInsert)) {
                 ps.setString(1, ticket.getNumero());
@@ -62,6 +78,8 @@ public class ServiceTicket {
                 ps.setString(4, ticket.getStatut().name());
                 ps.setInt(5, citoyen.getId());
                 ps.setInt(6, service.getId());
+                // TEMPORAIRE : un guichet par service
+                ps.setInt(7, service.getId());
                 ps.executeUpdate();
             }
 
@@ -69,6 +87,22 @@ public class ServiceTicket {
 
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la réservation : " + e.getMessage());
+        }
+    }
+
+    // Position = nombre de tickets en attente (même service, même jour)
+    public int calculerPosition(Ticket ticket) {
+        String sql = "SELECT COUNT(*) FROM ticket WHERE serviceId = ? "
+                + "AND dateArrivee = ? AND statut = 'EN_ATTENTE'";
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, ticket.getService().getId());
+            ps.setString(2, ticket.getDateArrivee().toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getInt(1) : 0;
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur de position : " + e.getMessage());
         }
     }
 }

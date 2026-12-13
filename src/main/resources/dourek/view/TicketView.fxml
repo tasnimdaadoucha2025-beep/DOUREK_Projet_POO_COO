@@ -72,6 +72,11 @@
                             promptText="Choisissez une date"
                             maxWidth="Infinity"/>
 
+                <Label text="Heure d'arrivée" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="heureComboBox"
+                          promptText="Choisissez une heure"
+                          maxWidth="Infinity"/>
+
                 <Button fx:id="reserverButton"
                         text="Prendre un ticket"
                         prefHeight="40"

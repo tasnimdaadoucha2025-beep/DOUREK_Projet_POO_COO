@@ -1,7 +1,8 @@
 package dourek.controller;
+import dourek.Service.ServiceTicket;
 import dourek.model.service.Service;
-
-
+import dourek.model.ticket.Ticket;
+import dourek.model.utilisateur.Citoyen;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -19,20 +20,26 @@ import java.time.LocalDate;
 
 public class TicketController {
 
-    // ===== Formulaire =====
+    private final ServiceTicket serviceTicket = new ServiceTicket();
+
+    // TEMPORAIRE:à remplacer par le citoyen connecté (Tasnim)
+    private final Citoyen citoyenConnecte =
+            new Citoyen(1, "Test", "test@dourek.tn", "test", 20, false);
+
+    //Formulaire
     @FXML private ComboBox<Service> serviceComboBox;
     @FXML private DatePicker dateArriveePicker;
     @FXML private Button reserverButton;
     @FXML private Label messageLabel;
 
-    // ===== Confirmation =====
+    //Confirmation
     @FXML private VBox confirmationBox;
     @FXML private Label numeroLabel;
     @FXML private Label guichetLabel;
     @FXML private Label statutLabel;
     @FXML private Label positionLabel;
 
-    // ===== Menu =====
+    //Menu
     @FXML private Button menuReserverButton;
     @FXML private Button mesTicketsButton;
     @FXML private Button profilButton;
@@ -40,7 +47,7 @@ public class TicketController {
 
     @FXML
     public void initialize() {
-        // Boutons
+        //Boutons
         reserverButton.setOnAction(event -> reserver());
         mesTicketsButton.setOnAction(event -> naviguer("MesTicketsView.fxml"));
         profilButton.setOnAction(event -> naviguer("ProfilView.fxml"));
@@ -52,7 +59,7 @@ public class TicketController {
                 new Service(2, "Carte d'identité"),
                 new Service(3, "Acte de naissance")
         );
-        // Calendrier : les jours passés sont grisés
+        //Calendrier : les jours passés sont grisés
         dateArriveePicker.setDayCellFactory(picker -> new DateCell() {
             @Override
             public void updateItem(LocalDate date, boolean empty) {
@@ -82,7 +89,25 @@ public class TicketController {
         }
 
         messageLabel.setText("");
-        // la création du ticket viendra ici
+
+        try {
+            // 1-Enregistrer le ticket
+            Ticket ticket = serviceTicket.reserverTicket(citoyenConnecte, serviceChoisi, dateArrivee);
+
+            // 2-Afficher la confirmation
+            numeroLabel.setText(ticket.getNumero());
+            guichetLabel.setText("Guichet : " + serviceChoisi.getId());
+            statutLabel.setText("Statut : en attente");
+
+            int position = serviceTicket.calculerPosition(ticket);
+            int attente = (position - 1) * 10;
+            positionLabel.setText("Position : "+position+"\nAttente estimée:"+attente +" min");
+
+            confirmationBox.setVisible(true);
+            confirmationBox.setManaged(true);
+        } catch (RuntimeException e) {
+            afficherErreur(e.getMessage());
+        }
     }
 
     private void afficherErreur(String texte) {

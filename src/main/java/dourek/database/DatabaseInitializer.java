@@ -33,6 +33,7 @@ public class DatabaseInitializer {
                 citoyenId INTEGER NOT NULL,
                 serviceId INTEGER NOT NULL,
                 guichetId INTEGER,
+                heureArrivee TEXT NOT NULL,
                 UNIQUE (numero, serviceId, dateArrivee),
                 FOREIGN KEY (citoyenId) REFERENCES utilisateur(id)
             );
