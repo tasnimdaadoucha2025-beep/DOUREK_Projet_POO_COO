@@ -19,6 +19,7 @@ public class DatabaseInitializer {
                 age INTEGER,
                 estHandicape BOOLEAN DEFAULT 0
             );
+        
         """;
 
         try (Connection con = DatabaseConnection.getConnection();

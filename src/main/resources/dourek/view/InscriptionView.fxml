@@ -48,6 +48,21 @@
             style="-fx-background-color: #245B78; -fx-text-fill: white;"/>
 
     <Label fx:id="messageLabel" wrapText="true"/>
+    <Label text="Vous avez déjà un compte ?"
+           style="-fx-font-size: 14px;
+              -fx-text-fill: #263238;"/>
+
+    <Button text="Se connecter"
+            onAction="#handleGoToConnexion"
+            prefWidth="250"
+            prefHeight="45"
+            style="-fx-background-color: transparent;
+               -fx-text-fill: #286181;
+               -fx-font-size: 15px;
+               -fx-font-weight: bold;
+               -fx-border-color: #286181;
+               -fx-border-radius: 4px;
+               -fx-background-radius: 4px;"/>
 
 </VBox>
 
