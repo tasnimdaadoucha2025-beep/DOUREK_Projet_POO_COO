@@ -11,6 +11,7 @@
              CHART_COLOR_1: #245B78; CHART_COLOR_2: #3A8DB5;
              CHART_COLOR_3: #F2A09A; CHART_COLOR_4: #8FBCD4;">
 
+
     <!-- ================= BARRE LATÉRALE (menu) ================= -->
     <VBox prefWidth="220" minWidth="220" spacing="8"
           style="-fx-background-color: #245B78;">
