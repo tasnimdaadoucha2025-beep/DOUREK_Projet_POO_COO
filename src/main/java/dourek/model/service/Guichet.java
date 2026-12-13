@@ -1,6 +1,8 @@
 package dourek.model.service;
 
 import dourek.model.statistique.*;
+import dourek.model.ticket.Ticket;
+
 import java.util.LinkedHashMap;
 import java.util.Map;
 
