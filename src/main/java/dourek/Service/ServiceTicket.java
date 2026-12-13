@@ -11,10 +11,13 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.LocalTime;
 
 public class ServiceTicket {
 
-    public Ticket reserverTicket(Citoyen citoyen, Service service, LocalDate dateArrivee) {
+    public Ticket reserverTicket(Citoyen citoyen, Service service, LocalDate dateArrivee,
+                                 LocalTime heureArrivee) {
 
         // Vérifications
         if (citoyen==null) {
@@ -30,23 +33,30 @@ public class ServiceTicket {
             throw new IllegalArgumentException("La date ne peut pas être dans le passé !");
         }
 
+        if (heureArrivee==null) {
+            throw new IllegalArgumentException("L'heure d'arrivée est obligatoire !");
+        }
+        if (LocalDateTime.of(dateArrivee, heureArrivee).isBefore(LocalDateTime.now())) {
+            throw new IllegalArgumentException("Cette heure est déjà passée !");
+        }
+
         try (Connection con = DatabaseConnection.getConnection()) {
 
             // 0-Refuser si ce citoyen a déjà un ticket actif
-            String sqlDeja="SELECT COUNT(*) FROM ticket " + "WHERE citoyenId = ? AND serviceId = ? AND dateArrivee = ? "
+            String sqlDeja = "SELECT COUNT(*) FROM ticket "
+                    + "WHERE citoyenId = ? AND serviceId = ? AND dateArrivee = ? "
                     + "AND statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS')";
-            try (PreparedStatement ps=con.prepareStatement(sqlDeja)) {
-                ps.setInt(1,citoyen.getId());
-                ps.setInt(2,service.getId());
-                ps.setString(3,dateArrivee.toString());
-                try (ResultSet rs=ps.executeQuery()) {
-                    if (rs.next() && rs.getInt(1)>0) {
+            try (PreparedStatement ps = con.prepareStatement(sqlDeja)) {
+                ps.setInt(1, citoyen.getId());
+                ps.setInt(2, service.getId());
+                ps.setString(3, dateArrivee.toString());
+                try (ResultSet rs = ps.executeQuery()) {
+                    if (rs.next() && rs.getInt(1) > 0) {
                         throw new IllegalStateException(
                                 "Vous avez déjà un ticket pour ce service à cette date.");
                     }
                 }
             }
-
 
             // 1-Compter les tickets déjà pris ce jour-là pour ce service
             String sqlCompte="SELECT COUNT(*) FROM ticket WHERE serviceId = ? AND dateArrivee = ?";
@@ -63,13 +73,13 @@ public class ServiceTicket {
 
             // 2-Créer le ticket en mémoire
             String numero=String.format("T%03d", dejaPris + 1);
-            Ticket ticket=new TicketNormal(numero,citoyen,service,dateArrivee);
+            Ticket ticket=new TicketNormal(numero,citoyen,service,dateArrivee,heureArrivee);
 
             // 3-L'enregistrer dans la table
             String sqlInsert = """
                 INSERT INTO ticket
-                (numero, dateCreation, dateArrivee, statut, citoyenId, serviceId, guichetId)
-                VALUES (?, ?, ?, ?, ?, ?, ?)
+                (numero, dateCreation, dateArrivee, statut, citoyenId, serviceId, guichetId, heureArrivee)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?)
                 """;
             try (PreparedStatement ps = con.prepareStatement(sqlInsert)) {
                 ps.setString(1, ticket.getNumero());
@@ -80,6 +90,7 @@ public class ServiceTicket {
                 ps.setInt(6, service.getId());
                 // TEMPORAIRE : un guichet par service
                 ps.setInt(7, service.getId());
+                ps.setString(8, ticket.getHeureArrivee().toString());
                 ps.executeUpdate();
             }
 
