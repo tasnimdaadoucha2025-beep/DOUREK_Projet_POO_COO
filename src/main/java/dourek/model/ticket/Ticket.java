@@ -3,7 +3,7 @@ import dourek.model.service.Service;
 import dourek.model.utilisateur.Citoyen;
 import java.time.LocalDateTime;
 
-public abstract class Ticket {
+public abstract class Ticket   implements Priorisable {
     protected String numero;
     protected Citoyen citoyen;
     protected Service service;
