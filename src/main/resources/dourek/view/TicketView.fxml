@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="dourek.controller.TicketController"
+            prefWidth="900"
+            prefHeight="600"
+            style="-fx-background-color: #F4F7FA;">
+
+    <!-- ===== MENU À GAUCHE ===== -->
+    <left>
+        <VBox prefWidth="220" spacing="10"
+              style="-fx-background-color: #245B78;">
+            <padding>
+                <Insets top="30" right="15" bottom="30" left="15"/>
+            </padding>
+
+            <Label text="DOUREK"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Espace citoyen"
+                   style="-fx-text-fill: #BFD4E0;"/>
+
+            <Separator/>
+
+            <Button fx:id="menuReserverButton" text="Réserver un ticket"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: white; -fx-text-fill: #245B78; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button fx:id="mesTicketsButton" text="Mes tickets"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: rgba(255,255,255,0.12); -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button fx:id="profilButton" text="Mon profil"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: rgba(255,255,255,0.12); -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="deconnexionButton" text="Déconnexion"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: rgba(255,120,120,0.2); -fx-text-fill: #FFD0D0; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!-- ===== CONTENU À DROITE ===== -->
+    <center>
+        <VBox spacing="20">
+            <padding>
+                <Insets top="30" right="40" bottom="30" left="40"/>
+            </padding>
+
+            <Label text="Réserver un ticket"
+                   style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+            <Label text="Choisissez un service et votre date d'arrivée."
+                   style="-fx-text-fill: #6B7C88;"/>
+
+            <!-- Carte : formulaire -->
+            <VBox spacing="12"
+                  style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+
+                <Label text="Service" style="-fx-font-weight: bold;"/>
+                <ComboBox fx:id="serviceComboBox"
+                          promptText="Choisissez un service"
+                          maxWidth="Infinity"/>
+
+                <Label text="Date d'arrivée" style="-fx-font-weight: bold;"/>
+                <DatePicker fx:id="dateArriveePicker"
+                            promptText="Choisissez une date"
+                            maxWidth="Infinity"/>
+
+                <Button fx:id="reserverButton"
+                        text="Prendre un ticket"
+                        prefHeight="40"
+                        maxWidth="Infinity"
+                        style="-fx-background-color: #245B78; -fx-text-fill: white; -fx-font-weight: bold;"/>
+
+                <Label fx:id="messageLabel" wrapText="true"/>
+            </VBox>
+
+            <!-- Carte : confirmation (cachée au départ) -->
+            <VBox fx:id="confirmationBox"
+                  visible="false" managed="false"
+                  alignment="CENTER" spacing="8"
+                  style="-fx-background-color: white; -fx-background-radius: 10; -fx-padding: 20; -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 10, 0, 0, 2);">
+
+                <Label text="Votre ticket" style="-fx-text-fill: #6B7C88;"/>
+                <Label fx:id="numeroLabel"
+                       style="-fx-font-size: 36px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+                <Label fx:id="guichetLabel"/>
+                <Label fx:id="statutLabel"/>
+                <Label fx:id="positionLabel"/>
+            </VBox>
+
+            <!-- Carte : mode d'emploi -->
+            <VBox spacing="6"
+                  style="-fx-background-color: #E4EEF4; -fx-background-radius: 10; -fx-padding: 15;">
+                <Label text="Comment ça marche ?" style="-fx-font-weight: bold;"/>
+                <Label text="1. Choisissez le service et la date de votre venue."/>
+                <Label text="2. Prenez votre ticket : un numéro vous est attribué."/>
+                <Label text="3. Suivez votre position dans la file d'attente."/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
