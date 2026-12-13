@@ -54,15 +54,15 @@ public class TicketController {
     }
 
     private void reserver() {
-        String serviceChoisi = serviceComboBox.getValue();
-        LocalDate dateArrivee = dateArriveePicker.getValue();
+        String serviceChoisi=serviceComboBox.getValue();
+        LocalDate dateArrivee=dateArriveePicker.getValue();
 
-        if (serviceChoisi == null) {
+        if (serviceChoisi==null) {
             afficherErreur("Veuillez choisir un service.");
             return;
         }
 
-        if (dateArrivee == null) {
+        if (dateArrivee==null) {
             afficherErreur("Veuillez choisir une date d'arrivée.");
             return;
         }
@@ -84,9 +84,9 @@ public class TicketController {
     // Change la page affichée dans la fenêtre
     private void naviguer(String fichierFxml) {
         try {
-            Parent root = FXMLLoader.load(
+            Parent root=FXMLLoader.load(
                     getClass().getResource("/dourek.view/" + fichierFxml));
-            Stage fenetre = (Stage) reserverButton.getScene().getWindow();
+            Stage fenetre=(Stage) reserverButton.getScene().getWindow();
             fenetre.setScene(new Scene(root));
         } catch (Exception e) {
             e.printStackTrace();

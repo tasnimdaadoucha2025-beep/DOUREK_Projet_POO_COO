@@ -17,13 +17,13 @@ public class ServiceTicket {
     public Ticket reserverTicket(Citoyen citoyen, Service service, LocalDate dateArrivee) {
 
         // Vérifications
-        if (citoyen == null) {
+        if (citoyen==null) {
             throw new IllegalArgumentException("Aucun citoyen connecté !");
         }
-        if (service == null) {
+        if (service==null) {
             throw new IllegalArgumentException("Le service est obligatoire !");
         }
-        if (dateArrivee == null) {
+        if (dateArrivee==null) {
             throw new IllegalArgumentException("La date d'arrivée est obligatoire !");
         }
         if (dateArrivee.isBefore(LocalDate.now())) {
@@ -32,25 +32,24 @@ public class ServiceTicket {
 
         try (Connection con = DatabaseConnection.getConnection()) {
 
-            // 1. Compter les tickets déjà pris ce jour-là pour ce service
-            String sqlCompte =
-                    "SELECT COUNT(*) FROM ticket WHERE serviceId = ? AND dateArrivee = ?";
-            int dejaPris = 0;
-            try (PreparedStatement ps = con.prepareStatement(sqlCompte)) {
-                ps.setInt(1, service.getId());
-                ps.setString(2, dateArrivee.toString());
-                try (ResultSet rs = ps.executeQuery()) {
+            // 1-Compter les tickets déjà pris ce jour-là pour ce service
+            String sqlCompte="SELECT COUNT(*) FROM ticket WHERE serviceId = ? AND dateArrivee = ?";
+            int dejaPris=0;
+            try (PreparedStatement ps=con.prepareStatement(sqlCompte)) {
+                ps.setInt(1,service.getId());
+                ps.setString(2,dateArrivee.toString());
+                try (ResultSet rs=ps.executeQuery()) {
                     if (rs.next()) {
-                        dejaPris = rs.getInt(1);
+                        dejaPris=rs.getInt(1);
                     }
                 }
             }
 
-            // 2. Créer le ticket en mémoire
-            String numero = String.format("T%03d", dejaPris + 1);
-            Ticket ticket = new TicketNormal(numero, citoyen, service, dateArrivee);
+            // 2-Créer le ticket en mémoire
+            String numero=String.format("T%03d", dejaPris + 1);
+            Ticket ticket=new TicketNormal(numero,citoyen,service,dateArrivee);
 
-            // 3. L'enregistrer dans la table
+            // 3-L'enregistrer dans la table
             String sqlInsert = """
                 INSERT INTO ticket
                 (numero, dateCreation, dateArrivee, statut, citoyenId, serviceId)
