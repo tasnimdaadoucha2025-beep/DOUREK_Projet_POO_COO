@@ -20,11 +20,29 @@ public class DatabaseInitializer {
                 estHandicape BOOLEAN DEFAULT 0
             );
         """;
+        String sqlTicket = """
+            CREATE TABLE IF NOT EXISTS ticket (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                numero TEXT NOT NULL,
+                dateCreation TEXT NOT NULL,
+                dateArrivee TEXT NOT NULL,
+                statut TEXT NOT NULL DEFAULT 'EN_ATTENTE' CHECK (
+                    statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS',
+                               'CLOTURE', 'ANNULE', 'ABSENT')
+                ),
+                citoyenId INTEGER NOT NULL,
+                serviceId INTEGER NOT NULL,
+                guichetId INTEGER,
+                UNIQUE (numero, serviceId, dateArrivee),
+                FOREIGN KEY (citoyenId) REFERENCES utilisateur(id)
+            );
+        """;
 
         try (Connection con = DatabaseConnection.getConnection();
              Statement stmt = con.createStatement()) {
 
             stmt.execute(sql);
+            stmt.execute(sqlTicket);
 
             System.out.println("Table utilisateur créée avec succès !");
 
