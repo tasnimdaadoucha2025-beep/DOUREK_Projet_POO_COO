@@ -7,7 +7,7 @@ public class Citoyen extends Utilisateur {
 
     private int age;
     private boolean estHandicape;
-    private List<Ticket> ticketsActifs;
+    //private List<Ticket> ticketsActifs;
 
     public Citoyen(int id, String nom, String email,
                    String motDePasse, int age,
@@ -16,7 +16,7 @@ public class Citoyen extends Utilisateur {
         super(id, nom, email, motDePasse);
         this.age = age;
         this.estHandicape = estHandicape;
-        this.ticketsActifs = new ArrayList<>();
+        //this.ticketsActifs = new ArrayList<>();
     }
 
     public int getAge() {
@@ -35,8 +35,8 @@ public class Citoyen extends Utilisateur {
         this.estHandicape = estHandicape;
     }
 
-    public List<Ticket> getTicketsActifs() {
-        return ticketsActifs;
+   /*public List<Ticket> getTicketsActifs() {
+    return ticketsActifs;
     }
 
     public void setTicketsActifs(List<Ticket> ticketsActifs) {
@@ -50,7 +50,7 @@ public class Citoyen extends Utilisateur {
     }
     public void annulerTicket(Ticket t) {
         ticketsActifs.remove(t);
-    }
+    }*/
 
 
 }
