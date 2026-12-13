@@ -2,6 +2,8 @@ package dourek.model.ticket;
 
 import dourek.model.service.Service;
 import dourek.model.utilisateur.Citoyen;
+
+import java.time.Duration;
 import java.time.LocalDateTime;
 
 public class TicketNormal extends Ticket {
@@ -12,6 +14,7 @@ public class TicketNormal extends Ticket {
 
     @Override
     public double calculerPriorite() {
-        return 1.0;
+        long minutesAttente=Duration.between(heureArrivee, LocalDateTime.now()).toMinutes();
+        return minutesAttente;
     }
 }
