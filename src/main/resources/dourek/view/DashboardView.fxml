@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.chart.*?>
+
+<VBox spacing="15" style="-fx-padding: 20;"
+      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="dourek.controller.DashboardController">
+
+    <!-- Le titre de la page -->
+    <Label text="Tableau de bord" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
+
+    <!-- Le total des tickets et le nombre d'agents actifs, côte à côte -->
+    <HBox spacing="40">
+        <Label fx:id="lblTotal"  style="-fx-font-size: 16;"/>
+        <Label fx:id="lblAgents" style="-fx-font-size: 16;"/>
+    </HBox>
+
+    <!-- Le camembert des statuts et le graphique par service, côte à côte -->
+    <HBox spacing="15">
+        <PieChart fx:id="chartStatut" title="Tickets par statut"
+                  prefWidth="400" prefHeight="300"/>
+        <BarChart fx:id="chartService" title="Tickets par service"
+                  legendVisible="false" prefWidth="450" prefHeight="300">
+            <xAxis><CategoryAxis/></xAxis>
+            <yAxis><NumberAxis/></yAxis>
+        </BarChart>
+    </HBox>
+
+    <!-- Le graphique des tickets par jour -->
+    <BarChart fx:id="chartJour" title="Tickets par jour"
+              legendVisible="false" prefHeight="280">
+        <xAxis><CategoryAxis/></xAxis>
+        <yAxis><NumberAxis/></yAxis>
+    </BarChart>
+</VBox>
