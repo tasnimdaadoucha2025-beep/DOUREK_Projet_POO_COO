@@ -92,7 +92,7 @@ public class AjouterAgentController {
 
             stage.setScene(scene);
             stage.setTitle("Gestion des agents");
-
+            stage.setMaximized(true);
         } catch (IOException e) {
 
             messageLabel.setText(

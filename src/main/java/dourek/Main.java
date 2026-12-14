@@ -26,7 +26,8 @@ public class Main extends Application {
         Scene scene = new Scene(root);
         stage.setTitle("DOUREK - Inscription citoyen");
         stage.setScene(scene);
-        stage.setResizable(false);
+        stage.setMaximized(true);
+        stage.setResizable(true);
         stage.show();
     }
 
