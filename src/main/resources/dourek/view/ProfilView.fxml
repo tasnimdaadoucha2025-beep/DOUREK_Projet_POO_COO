@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="dourek.controller.ProfilController"
+            prefWidth="900"
+            prefHeight="600"
+            style="-fx-background-color: #F4F7FA;">
+
+    <!--MENU À GAUCHE-->
+    <left>
+        <VBox prefWidth="220" spacing="10"
+              style="-fx-background-color: #245B78;">
+            <padding>
+                <Insets top="30" right="15" bottom="30" left="15"/>
+            </padding>
+
+            <Label text="DOUREK"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Espace citoyen"
+                   style="-fx-text-fill: #BFD4E0;"/>
+
+            <Separator/>
+
+            <Button fx:id="menuReserverButton" text="Réserver un ticket"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: rgba(255,255,255,0.12); -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button fx:id="mesTicketsButton" text="Mes tickets"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: rgba(255,255,255,0.12); -fx-text-fill: white; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button fx:id="profilButton" text="Mon profil"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: white; -fx-text-fill: #245B78; -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button fx:id="deconnexionButton" text="Déconnexion"
+                    maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                    style="-fx-background-color: rgba(255,120,120,0.2); -fx-text-fill: #FFD0D0; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!--CONTENU À DROITE-->
+    <center>
+        <VBox spacing="15">
+            <padding><Insets top="40" right="40" bottom="30" left="40"/></padding>
+            <Label text="Mon profil" style="-fx-text-fill: #255b78; -fx-font-size: 26; -fx-font-weight: bold;"/>
+            <GridPane hgap="30" vgap="15" style="-fx-background-color: white; -fx-padding: 25; -fx-background-radius: 10;">
+                <Label text="Nom" GridPane.rowIndex="0" style="-fx-font-weight: bold;"/>
+                <Label fx:id="nomLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+                <Label text="Prénom" GridPane.rowIndex="1" style="-fx-font-weight: bold;"/>
+                <Label fx:id="prenomLabel" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                <Label text="Email" GridPane.rowIndex="2" style="-fx-font-weight: bold;"/>
+                <Label fx:id="emailLabel" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                <Label text="Âge" GridPane.rowIndex="3" style="-fx-font-weight: bold;"/>
+                <Label fx:id="ageLabel" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                <Label text="Situation de handicap" GridPane.rowIndex="4" style="-fx-font-weight: bold;"/>
+                <Label fx:id="handicapLabel" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+            </GridPane>
+            <Label fx:id="messageLabel"/>
+        </VBox>
+    </center>
+</BorderPane>

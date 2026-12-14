@@ -6,7 +6,11 @@ import dourek.model.guichet.Guichet.Option;
 
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.control.*;
+
+import java.io.IOException;
 
 public class GuichetController {
 
@@ -20,11 +24,14 @@ public class GuichetController {
     @FXML private ComboBox<Option> serviceBox;
     @FXML private ComboBox<Option> agentBox;
     @FXML private Label messageLabel;
+    @FXML private TextField rechercheField;
 
     private final ServiceGuichet service = new ServiceGuichet();
 
     @FXML
     public void initialize() {
+        table.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY_ALL_COLUMNS);
+
         serviceBox.getItems().setAll(service.listerServices());
         agentBox.getItems().setAll(service.listerAgents());
 
@@ -36,7 +43,8 @@ public class GuichetController {
         agentCol.setCellValueFactory(c -> new SimpleStringProperty(
                 libelle(agentBox, c.getValue().getAgentId())));
 
-        table.getSelectionModel().selectedItemProperty().addListener((obs, ancien, g) -> {
+        // Un clic sur une ligne pré-remplit le formulaire
+        table.getSelectionModel().selectedItemProperty().addListener((_, _, g) -> {
             if (g != null) {
                 numeroField.setText(String.valueOf(g.getNumero()));
                 nomField.setText(g.getNom());
@@ -45,7 +53,22 @@ public class GuichetController {
             }
         });
 
+        // La liste se filtre pendant la saisie
+        rechercheField.textProperty().addListener((_, _, _) -> rafraichir());
+
         rafraichir();
+    }
+
+    @FXML
+    private void ouvrirDashboard() {
+        try {
+            Parent vue = FXMLLoader.load(
+                    getClass().getResource("/dourek/view/DashboardView.fxml"));
+            table.getScene().setRoot(vue);
+        } catch (IOException | RuntimeException e) {
+            messageLabel.setText("Impossible d'ouvrir le dashboard.");
+            messageLabel.setStyle("-fx-text-fill: red;");
+        }
     }
 
     @FXML
@@ -124,7 +147,13 @@ public class GuichetController {
     }
 
     private void rafraichir() {
-        table.getItems().setAll(service.lister());
+        String mot = rechercheField.getText().trim().toLowerCase();
+        table.getItems().setAll(service.lister().stream()
+                .filter(g -> (g.getNumero() + " " + g.getNom() + " "
+                        + libelle(serviceBox, g.getServiceId()) + " "
+                        + libelle(agentBox, g.getAgentId()))
+                        .toLowerCase().contains(mot))
+                .toList());
     }
 
     private void terminer(String message) {
