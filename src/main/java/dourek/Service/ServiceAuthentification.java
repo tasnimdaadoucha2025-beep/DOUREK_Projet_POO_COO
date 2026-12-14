@@ -1,6 +1,7 @@
 package dourek.Service;
 
 import dourek.database.DatabaseConnection;
+import dourek.model.utilisateur.Administrateur;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
@@ -37,4 +38,8 @@ public class ServiceAuthentification {
             );
         }
     }
+
+
+
+
 }
