@@ -1,9 +1,9 @@
 package dourek.database;
 
 import java.sql.Connection;
+import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
-import java.sql.ResultSet;
 
 public class DatabaseInitializer {
 
@@ -40,6 +40,25 @@ public class DatabaseInitializer {
             );
             """;
 
+        String sqlTicket = """
+            CREATE TABLE IF NOT EXISTS ticket (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                numero TEXT NOT NULL,
+                dateCreation TEXT NOT NULL,
+                dateArrivee TEXT NOT NULL,
+                statut TEXT NOT NULL DEFAULT 'EN_ATTENTE' CHECK (
+                    statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS',
+                               'CLOTURE', 'ANNULE', 'ABSENT')
+                ),
+                citoyenId INTEGER NOT NULL,
+                serviceId INTEGER NOT NULL,
+                guichetId INTEGER,
+                heureArrivee TEXT NOT NULL,
+                UNIQUE (numero, serviceId, dateArrivee),
+                FOREIGN KEY (citoyenId) REFERENCES utilisateur(id)
+            );
+            """;
+
         try (Connection con = DatabaseConnection.getConnection();
              Statement stmt = con.createStatement()) {
 
@@ -47,6 +66,7 @@ public class DatabaseInitializer {
             stmt.execute(sql);
             stmt.execute(sqlService);
             stmt.execute(sqlGuichet);
+            stmt.execute(sqlTicket);
 
             // Vérifier si la colonne prenom existe
             boolean colonnePrenomExiste = false;
@@ -72,11 +92,7 @@ public class DatabaseInitializer {
                         "Colonne prenom ajoutée avec succès !");
             }
 
-            System.out.println(
-                    "Table utilisateur créée avec succès !");
-
-            System.out.println(
-                    "Table guichet créée avec succès !");
+            System.out.println("Tables utilisateur, guichet et ticket prêtes !");
 
         } catch (SQLException e) {
             System.out.println("Erreur : " + e.getMessage());
