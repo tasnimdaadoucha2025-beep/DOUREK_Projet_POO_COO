@@ -23,6 +23,9 @@ public class InscriptionController {
     private TextField nomField;
 
     @FXML
+    private TextField prenomField;
+
+    @FXML
     private TextField emailField;
 
     @FXML
@@ -52,17 +55,17 @@ public class InscriptionController {
 
     private void inscrire() {
         try {
-            // Récupérer les informations du formulaire
             String nom = nomField.getText();
+            String prenom = prenomField.getText();
             String email = emailField.getText();
             String motDePasse = motDePasseField.getText();
             String confirmation = confirmationField.getText();
             int age = Integer.parseInt(ageField.getText());
             boolean handicape = handicapCheckBox.isSelected();
 
-            // Appeler le service d'inscription
             Citoyen citoyen = service.inscrireCitoyen(
                     nom,
+                    prenom,
                     email,
                     motDePasse,
                     confirmation,
@@ -71,7 +74,9 @@ public class InscriptionController {
             );
 
             messageLabel.setText(
-                    "Inscription réussie ! Bienvenue " + citoyen.getNom()
+                    "Inscription réussie ! Bienvenue "
+                            + citoyen.getPrenom() + " "
+                            + citoyen.getNom()
             );
 
             messageLabel.setStyle("-fx-text-fill: green;");
@@ -87,17 +92,20 @@ public class InscriptionController {
             messageLabel.setStyle("-fx-text-fill: red;");
         }
     }
+
     @FXML
     private void handleGoToConnexion() {
-
         try {
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/dourek/view/ConnexionView.fxml")
+                    getClass().getResource(
+                            "/dourek/view/ConnexionView.fxml"
+                    )
             );
 
             Parent root = loader.load();
 
-            Stage stage = (Stage) inscrireButton.getScene().getWindow();
+            Stage stage = (Stage) inscrireButton
+                    .getScene().getWindow();
 
             Scene scene = new Scene(root);
 
@@ -108,6 +116,7 @@ public class InscriptionController {
             messageLabel.setText(
                     "Erreur lors de l'ouverture de la page de connexion."
             );
+
             messageLabel.setStyle("-fx-text-fill: red;");
             e.printStackTrace();
         }

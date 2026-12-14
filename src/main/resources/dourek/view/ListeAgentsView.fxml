@@ -13,35 +13,35 @@
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="dourek.controller.ListeAgentsController"
-            style="-fx-background-color: #F4F6F9;"
+            style="-fx-background-color: #EEF1F5;;"
             prefWidth="1100"
             prefHeight="600">
 
     <!-- SIDEBAR -->
     <left>
-        <VBox spacing="12"
-              prefWidth="220"
-              style="-fx-background-color: #245B78;">
+    <VBox prefWidth="220"
+          minWidth="220"
+          spacing="8"
+          style="-fx-background-color: #245B78;">
 
-            <padding>
-                <Insets top="25" right="15" bottom="20" left="15"/>
-            </padding>
+        <padding>
+            <Insets top="25" right="15" bottom="25" left="15"/>
+        </padding>
 
-            <!-- Logo / Nom de l'application -->
-            <Label text="DOUREK"
-                   style="-fx-font-size: 24px;
-                          -fx-font-weight: bold;
-                          -fx-text-fill: white;"/>
+        <Label text="DOUREK"
+               style="-fx-font-size: 30px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: white;"/>
 
-            <Label text="Administrateur"
-                   style="-fx-font-size: 12px;
-              -fx-text-fill: #C5D9E5;"/>
+        <Label text="Administrateur"
+               style="-fx-font-size: 12px;
+                  -fx-text-fill: #BFD6E3;"/>
 
-            <!-- Ligne de séparation -->
-            <Region prefHeight="1"
-                    maxHeight="1"
-                    style="-fx-background-color: #5F8CA3;"/>
-            <Region prefHeight="10"/>
+        <Region prefHeight="1"
+                maxHeight="1"
+                style="-fx-background-color: #5F8CA3;"/>
+
+        <Region prefHeight="10"/>
 
             <!-- Dashboard -->
             <Button text="Dashboard"
@@ -114,22 +114,21 @@
 
             <!-- HEADER -->
             <top>
-                <VBox spacing="8">
+                <VBox spacing="4">
                     <padding>
-                        <Insets top="25" right="30" bottom="15" left="30"/>
+                        <Insets top="28" right="28" bottom="0" left="28"/>
                     </padding>
 
                     <Label text="Gestion des agents"
-                           style="-fx-font-size: 24px;
-                                  -fx-font-weight: bold;
-                                  -fx-text-fill: #173B67;"/>
+                           style="-fx-font-size: 26px;
+                      -fx-font-weight: bold;
+                      -fx-text-fill: #245B78;"/>
 
                     <Label text="Consultez et gérez les agents de DOUREK."
-                           style="-fx-font-size: 14px;
-                                  -fx-text-fill: #777777;"/>
+                           style="-fx-font-size: 13px;
+                      -fx-text-fill: #6B7C8C;"/>
                 </VBox>
             </top>
-
             <!-- TABLEAU -->
             <center>
                 <VBox spacing="15">

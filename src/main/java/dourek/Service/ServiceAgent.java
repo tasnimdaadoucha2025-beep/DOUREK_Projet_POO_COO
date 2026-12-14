@@ -15,21 +15,24 @@ import java.util.List;
 public class ServiceAgent {
 
     // Méthode pour créer un agent
-    public void creerAgent(String nom, String email, String motDePasse)
+    public void creerAgent(String nom, String prenom,
+                           String email, String motDePasse)
             throws SQLException {
 
         String sql = """
-                INSERT INTO utilisateur (nom, email, motDePasse, role)
-                VALUES (?, ?, ?, ?)
+                INSERT INTO utilisateur
+                (nom, prenom, email, motDePasse, role)
+                VALUES (?, ?, ?, ?, ?)
                 """;
 
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, nom);
-            ps.setString(2, email);
-            ps.setString(3, motDePasse);
-            ps.setString(4, "AGENT");
+            ps.setString(2, prenom);
+            ps.setString(3, email);
+            ps.setString(4, motDePasse);
+            ps.setString(5, "AGENT");
 
             ps.executeUpdate();
         }
@@ -41,7 +44,7 @@ public class ServiceAgent {
         List<Agent> agents = new ArrayList<>();
 
         String sql = """
-                SELECT id, nom, email, motDePasse
+                SELECT id, nom, prenom, email, motDePasse
                 FROM utilisateur
                 WHERE role = 'AGENT'
                 """;
@@ -55,6 +58,7 @@ public class ServiceAgent {
                 Agent agent = new Agent(
                         rs.getInt("id"),
                         rs.getString("nom"),
+                        rs.getString("prenom"),
                         rs.getString("email"),
                         rs.getString("motDePasse")
                 );

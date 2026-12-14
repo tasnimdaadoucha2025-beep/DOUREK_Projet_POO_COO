@@ -9,15 +9,17 @@ public class Citoyen extends Utilisateur {
     private boolean estHandicape;
     //private List<Ticket> ticketsActifs;
 
-    public Citoyen(int id, String nom, String email,
-                   String motDePasse, int age,
-                   boolean estHandicape) {
 
-        super(id, nom, email, motDePasse);
+    public Citoyen(int id, String nom, String prenom,
+                   String email, String motDePasse,
+                   int age, boolean estHandicape) {
+
+        super(id, nom, prenom, email, motDePasse);
+
         this.age = age;
         this.estHandicape = estHandicape;
-        //this.ticketsActifs = new ArrayList<>();
     }
+
 
     public int getAge() {
         return age;

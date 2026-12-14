@@ -34,12 +34,21 @@
                    style="-fx-font-size: 14px;
                           -fx-text-fill: #777777;"/>
 
+
             <VBox spacing="8">
-                <Label text="Nom complet"/>
+                <Label text="Nom"/>
                 <TextField fx:id="nomField"
-                           promptText="Exemple : Ahmed Ben Ali"
+                           promptText="Exemple : Ben Ali"
                            prefHeight="40"/>
             </VBox>
+
+            <VBox spacing="8">
+                <Label text="Prénom"/>
+                <TextField fx:id="prenomField"
+                           promptText="Exemple : Ahmed"
+                           prefHeight="40"/>
+            </VBox>
+
 
             <VBox spacing="8">
                 <Label text="Adresse email"/>

@@ -24,10 +24,16 @@
            style="-fx-font-size: 18px; -fx-font-weight: bold;"/>
 
     <Label text="Nom"/>
-    <TextField fx:id="nomField" promptText="Entrez votre nom"/>
+    <TextField fx:id="nomField"
+               promptText="Entrez votre nom"/>
+
+    <Label text="Prénom"/>
+    <TextField fx:id="prenomField"
+               promptText="Entrez votre prénom"/>
 
     <Label text="Email"/>
-    <TextField fx:id="emailField" promptText="Entrez votre email"/>
+    <TextField fx:id="emailField"
+               promptText="Entrez votre email"/>
 
     <Label text="Mot de passe"/>
     <PasswordField fx:id="motDePasseField" promptText="Entrez votre mot de passe"/>

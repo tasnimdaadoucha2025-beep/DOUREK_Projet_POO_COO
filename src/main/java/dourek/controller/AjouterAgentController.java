@@ -1,3 +1,4 @@
+
 package dourek.controller;
 
 import dourek.Service.ServiceAgent;
@@ -19,6 +20,9 @@ public class AjouterAgentController {
     private TextField nomField;
 
     @FXML
+    private TextField prenomField;
+
+    @FXML
     private TextField emailField;
 
     @FXML
@@ -33,26 +37,30 @@ public class AjouterAgentController {
     public void handleEnregistrer() {
 
         String nom = nomField.getText().trim();
+        String prenom = prenomField.getText().trim();
         String email = emailField.getText().trim();
         String motDePasse = passwordField.getText();
 
-        if (nom.isEmpty() || email.isEmpty() || motDePasse.isEmpty()) {
+        if (nom.isEmpty() || prenom.isEmpty()
+                || email.isEmpty() || motDePasse.isEmpty()) {
+
             messageLabel.setText("Veuillez remplir tous les champs.");
             messageLabel.setStyle("-fx-text-fill: red;");
             return;
         }
 
         if (!email.contains("@") || !email.contains(".")) {
-            messageLabel.setText("Veuillez saisir une adresse email valide.");
+            messageLabel.setText(
+                    "Veuillez saisir une adresse email valide.");
             messageLabel.setStyle("-fx-text-fill: red;");
             return;
         }
 
         try {
+            serviceAgent.creerAgent(
+                    nom, prenom, email, motDePasse
+            );
 
-            serviceAgent.creerAgent(nom, email, motDePasse);
-
-            // Retour à la liste après la création
             retournerListeAgents();
 
         } catch (SQLException e) {
@@ -66,16 +74,16 @@ public class AjouterAgentController {
 
     @FXML
     public void handleAnnuler() {
-
         retournerListeAgents();
     }
 
     private void retournerListeAgents() {
 
         try {
-
             FXMLLoader loader = new FXMLLoader(
-                    getClass().getResource("/dourek/view/ListeAgentsView.fxml")
+                    getClass().getResource(
+                            "/dourek/view/ListeAgentsView.fxml"
+                    )
             );
 
             Scene scene = new Scene(loader.load());
