@@ -44,7 +44,7 @@ public class ServiceTicketAgent {
             SELECT t.id, t.numero, u.nom, u.prenom, t.dateArrivee, t.heureArrivee, t.statut
             FROM ticket t
             LEFT JOIN utilisateur u ON u.id = t.citoyenId
-            WHERE t.serviceId = ?
+            WHERE t.guichetId = ?
             """);
         if (statut != null) sql.append(" AND t.statut = ?");
         if (date != null)   sql.append(" AND t.dateArrivee = ?");
@@ -82,21 +82,21 @@ public class ServiceTicketAgent {
     }
 
     // L'agent ne peut modifier que les tickets de son service, et jamais un ticket déjà terminé
+    // L'agent ne peut modifier que les tickets de son guichet, et jamais un ticket déjà terminé
     private void changerStatut(GuichetAgent guichet, int ticketId, String nouveauStatut) {
         String sql = """
-            UPDATE ticket SET statut = ?, guichetId = ?
-            WHERE id = ? AND serviceId = ?
-              AND statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS')
-            """;
+        UPDATE ticket SET statut = ?
+        WHERE id = ? AND guichetId = ?
+          AND statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS')
+        """;
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
             ps.setString(1, nouveauStatut);
-            ps.setInt(2, guichet.id());
-            ps.setInt(3, ticketId);
-            ps.setInt(4, guichet.serviceId());
+            ps.setInt(2, ticketId);
+            ps.setInt(3, guichet.id());
             if (ps.executeUpdate() == 0) {
                 throw new IllegalStateException(
-                        "Ce ticket ne peut plus être modifié (déjà traité, annulé ou hors de votre service).");
+                        "Ce ticket ne peut plus être modifié (déjà traité, annulé ou affecté à un autre guichet).");
             }
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la mise à jour : " + e.getMessage());
