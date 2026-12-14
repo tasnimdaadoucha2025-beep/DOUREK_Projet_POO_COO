@@ -111,7 +111,7 @@ public class InscriptionController {
 
             stage.setScene(scene);
             stage.setTitle("DOUREK - Connexion");
-
+            stage.setMaximized(true);
         } catch (IOException e) {
             messageLabel.setText(
                     "Erreur lors de l'ouverture de la page de connexion."
