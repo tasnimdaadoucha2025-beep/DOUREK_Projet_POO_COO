@@ -222,4 +222,23 @@ public class ServiceTicket {
             throw new RuntimeException("Erreur lors de l'annulation : " + e.getMessage());
         }
     }
+    public String guichetDuTicket(Ticket ticket) {
+        String sql = """
+        SELECT g.numero, g.nom
+        FROM ticket t
+        JOIN guichet g ON g.id = t.guichetId
+        WHERE t.numero = ? AND t.serviceId = ? AND t.dateArrivee = ?
+        """;
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, ticket.getNumero());
+            ps.setInt(2, ticket.getService().getId());
+            ps.setString(3, ticket.getDateArrivee().toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString(1) + " - " + rs.getString(2) : "non affecté";
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur de lecture du guichet : " + e.getMessage());
+        }
+    }
 }
