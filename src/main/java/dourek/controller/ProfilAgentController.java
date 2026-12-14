@@ -369,11 +369,25 @@ public class ProfilAgentController {
     @FXML
     private void ouvrirMesTickets() {
 
-        afficherMessage(
-                Alert.AlertType.INFORMATION,
-                "Mes tickets",
-                "L'interface de gestion des tickets agent sera connectée ici."
-        );
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource("/dourek/view/MesTicketsAgentView.fxml"));
+
+            Parent root = loader.load();
+
+            MesTicketsAgentController controller = loader.getController();
+            controller.setEmailConnecte(emailConnecte);
+
+            nomField.getScene().setRoot(root);
+
+        } catch (IOException e) {
+
+            afficherMessage(
+                    Alert.AlertType.ERROR,
+                    "Erreur",
+                    "Impossible d'ouvrir Mes tickets : " + e.getMessage()
+            );
+        }
     }
 
 
