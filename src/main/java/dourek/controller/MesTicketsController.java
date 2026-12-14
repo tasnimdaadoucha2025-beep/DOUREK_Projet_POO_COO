@@ -13,9 +13,16 @@ import javafx.beans.property.SimpleStringProperty;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 
+import dourek.Service.ServiceTicket;
+import dourek.model.utilisateur.Citoyen;
+
 public class MesTicketsController {
 
+    private final ServiceTicket serviceTicket = new ServiceTicket();
 
+    // TEMPORAIRE : à remplacer par le citoyen connecté (Tasnim)
+    private final Citoyen citoyenConnecte =
+            new Citoyen(1, "Test", "test@dourek.tn", "test", 20, false);
     //Tableau
     @FXML private TableView<Ticket> ticketsTable;
     @FXML private TableColumn<Ticket, String> numeroColonne;
@@ -51,6 +58,16 @@ public class MesTicketsController {
                 new SimpleStringProperty(ligne.getValue().getHeureArrivee().toString()));
         statutColonne.setCellValueFactory(ligne ->
                 new SimpleStringProperty(ligne.getValue().getStatut().name()));
+        chargerTickets();
+
+    }
+    private void chargerTickets() {
+        try {
+            ticketsTable.getItems().setAll(
+                    serviceTicket.consulterTickets(citoyenConnecte));
+        } catch (RuntimeException e) {
+            afficherErreur(e.getMessage());
+        }
     }
 
     private void afficherErreur(String texte) {
