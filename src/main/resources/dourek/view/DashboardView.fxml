@@ -21,7 +21,7 @@
 
         <Label text="DOUREK"
                style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;"/>
-        <Label text="Espace administrateur"
+        <Label text="Administrateur"
                style="-fx-font-size: 12px; -fx-text-fill: #BFD6E3;"/>
 
         <!-- Petite ligne de séparation -->
@@ -41,6 +41,13 @@
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
         <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <!-- Agents -->
+        <Button text="Agents"
+                maxWidth="Infinity"
+                prefHeight="38"
+                style="-fx-background-color: transparent;
+               -fx-text-fill: white;
+               -fx-cursor: hand;"/>
         <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
 

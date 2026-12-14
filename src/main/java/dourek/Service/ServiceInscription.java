@@ -10,6 +10,7 @@ import java.sql.SQLException;
 public class ServiceInscription {
     public Citoyen inscrireCitoyen(
             String nom,
+            String prenom,
             String email,
             String motDePasse,
             String confirmerMotDePasse,
@@ -20,7 +21,11 @@ public class ServiceInscription {
         if (nom == null || nom.trim().isEmpty()) {
             throw new IllegalArgumentException("Le nom est obligatoire !");
         }
-
+        // Vérifier le prénom
+        if (prenom == null || prenom.trim().isEmpty()) {
+            throw new IllegalArgumentException(
+                    "Le prénom est obligatoire !");
+        }
         // Vérifier l'email
         if (email == null || !email.contains("@")) {
             throw new IllegalArgumentException("Email invalide !");
@@ -42,16 +47,18 @@ public class ServiceInscription {
         Citoyen citoyen = new Citoyen(
                 0,
                 nom,
+                prenom,
                 email,
                 motDePasse,
                 age,
                 estHandicape
         );
+
         String sql = """
-    INSERT INTO utilisateur
-    (nom, email, motDePasse, role, age, estHandicape)
-    VALUES (?, ?, ?, 'CITOYEN', ?, ?)
-    """;
+            INSERT INTO utilisateur
+            (nom, prenom, email, motDePasse, role, age, estHandicape)
+            VALUES (?, ?, ?, ?, 'CITOYEN', ?, ?)""";
+
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(
                      sql,
@@ -60,10 +67,11 @@ public class ServiceInscription {
 
             // Remplir les paramètres de la requête SQL
             ps.setString(1, nom);
-            ps.setString(2, email);
-            ps.setString(3, motDePasse);
-            ps.setInt(4, age);
-            ps.setBoolean(5, estHandicape);
+            ps.setString(2, prenom);
+            ps.setString(3, email);
+            ps.setString(4, motDePasse);
+            ps.setInt(5, age);
+            ps.setBoolean(6, estHandicape);
 
             // Exécuter l'insertion
             ps.executeUpdate();
