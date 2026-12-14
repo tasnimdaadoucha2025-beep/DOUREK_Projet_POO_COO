@@ -80,10 +80,10 @@ public class ProfilAgentController {
                    g.nom AS nom_guichet,
                    s.nom AS nom_service
             FROM utilisateur u
-            LEFT JOIN guichets g ON g.agent_id = u.id
-            LEFT JOIN services s ON s.id = g.service_id
+            LEFT JOIN guichet g ON g.agent_id = u.id
+            LEFT JOIN service s ON s.id = g.service_id
             WHERE u.email = ?
-            """;
+        """;
 
         try (Connection conn = DatabaseConnection.getConnection();
              PreparedStatement stmt = conn.prepareStatement(sql)) {
