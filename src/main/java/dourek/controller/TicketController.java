@@ -22,7 +22,7 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 
 import dourek.Service.Session;
-
+import dourek.Service.ServiceService;
 public class TicketController {
 
     private final ServiceTicket serviceTicket = new ServiceTicket();
@@ -62,12 +62,8 @@ public class TicketController {
             Session.setCitoyenConnecte(null);
             naviguer("ConnexionView.fxml");});
 
-        //temporaire:à remplacer par la liste d'Eya
-        serviceComboBox.getItems().addAll(
-                new Service(1, "Passeport"),
-                new Service(2, "Carte d'identité"),
-                new Service(3, "Acte de naissance")
-        );
+        // Les services viennent de la table service
+        serviceComboBox.getItems().addAll(new ServiceService().lister());
         // Heures : de 08:00 à 16:50, toutes les 10 minutes
         for (LocalTime h = LocalTime.of(8, 0); h.getHour() < 17; h = h.plusMinutes(10)) {
             heureComboBox.getItems().add(h);

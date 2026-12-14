@@ -171,7 +171,12 @@ public class ServiceTicket {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     int serviceId = rs.getInt("serviceId");
-                    Service service = new Service(serviceId, nomDuService(serviceId));
+                    String nom = new ServiceService().lister().stream()
+                            .filter(s -> s.getId() == serviceId)
+                            .map(Service::getNom)
+                            .findFirst()
+                            .orElse("Service " + serviceId);
+                    Service service = new Service(serviceId, nom);
 
                     tickets.add(new TicketNormal(
                             rs.getString("numero"),
