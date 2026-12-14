@@ -1,6 +1,8 @@
+
 package dourek.controller;
 
 import dourek.Service.ServiceAuthentification;
+
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -30,12 +32,13 @@ public class ConnexionController {
     public void handleConnexion() {
 
         // Récupération des informations saisies
-        String email = emailField.getText();
+        String email = emailField.getText().trim();
         String motDePasse = motDePasseField.getText();
 
         // Vérification des champs
         if (email.isEmpty() || motDePasse.isEmpty()) {
-            messageLabel.setText("Veuillez remplir tous les champs.");
+            messageLabel.setText(
+                    "Veuillez remplir tous les champs.");
             return;
         }
 
@@ -47,53 +50,66 @@ public class ConnexionController {
         // Si l'authentification échoue
         if (role == null) {
             messageLabel.setText(
-                    "Email ou mot de passe incorrect."
-            );
+                    "Email ou mot de passe incorrect.");
             return;
         }
 
-        // Redirection de l'administrateur vers le Dashboard
-        if (role.equals("ADMINISTRATEUR")) {
+        try {
 
-            try {
+            FXMLLoader loader;
+            String titre;
 
-                // Chargement du Dashboard administrateur
-                FXMLLoader loader = new FXMLLoader(
+            // Redirection selon le rôle
+            if (role.equals("ADMINISTRATEUR")) {
+
+                loader = new FXMLLoader(
                         getClass().getResource(
-                                "/dourek/view/DashboardView.fxml"
-                        )
-                );
+                                "/dourek/view/DashboardView.fxml"));
 
-                Parent root = loader.load();
+                titre = "DOUREK - Espace Administrateur";
 
-                // Récupération de la fenêtre actuelle
-                Stage stage = (Stage) emailField.getScene()
-                        .getWindow();
+            } else if (role.equals("CITOYEN")) {
 
-                // Création de la nouvelle scène
-                Scene scene = new Scene(root);
+                loader = new FXMLLoader(
+                        getClass().getResource(
+                                "/dourek/view/ProfilCitoyenView.fxml"));
 
-                // Remplacement de la scène de connexion
-                stage.setScene(scene);
+                titre = "DOUREK - Profil Citoyen";
 
-                // Modification du titre
-                stage.setTitle("DOUREK - Espace Administrateur");
+            } else {
 
-                // Affichage en plein écran
-                stage.setMaximized(true);
-
-                // Affichage du Dashboard
-                stage.show();
-
-            } catch (IOException e) {
-
-                // Gestion de l'erreur de chargement
                 messageLabel.setText(
-                        "Erreur lors de l'ouverture du Dashboard."
-                );
-
-                e.printStackTrace();
+                        "Rôle utilisateur non reconnu.");
+                return;
             }
+
+            // Chargement de la vue
+            Parent root = loader.load();
+
+            // Transmission de l'email au profil citoyen
+            if (role.equals("CITOYEN")) {
+
+                ProfilCitoyenController controller =
+                        loader.getController();
+
+                controller.setEmailConnecte(email);
+            }
+
+            // Ouverture de la nouvelle interface
+            Stage stage = (Stage) emailField
+                    .getScene()
+                    .getWindow();
+
+            stage.setScene(new Scene(root));
+            stage.setTitle(titre);
+
+
+        } catch (IOException e) {
+
+            e.printStackTrace();
+
+            messageLabel.setText(
+                    "Erreur lors de l'ouverture de l'espace utilisateur.");
         }
     }
 }
