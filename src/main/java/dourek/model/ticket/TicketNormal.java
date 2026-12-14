@@ -14,6 +14,13 @@ public class TicketNormal extends Ticket {
                         LocalTime heureArrivee) {
         super(numero, citoyen, service, LocalDateTime.now(), dateArrivee, heureArrivee, "EN_ATTENTE");
     }
+    //constructeur2:reco,struire un ticket déjà enregistré(aller d'un statut a un autre)
+    public TicketNormal(String numero, Citoyen citoyen, Service service,
+                        LocalDateTime dateCreation, LocalDate dateArrivee,
+                        LocalTime heureArrivee, String statut) {
+        super(numero, citoyen, service, dateCreation, dateArrivee, heureArrivee, statut);
+    }
+
 
     @Override
     public double calculerPriorite() {

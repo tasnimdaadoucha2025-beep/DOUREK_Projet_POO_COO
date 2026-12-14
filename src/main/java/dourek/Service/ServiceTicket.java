@@ -14,6 +14,9 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ServiceTicket {
 
     public Ticket reserverTicket(Citoyen citoyen, Service service, LocalDate dateArrivee,
@@ -115,5 +118,50 @@ public class ServiceTicket {
         } catch (SQLException e) {
             throw new RuntimeException("Erreur de position : " + e.getMessage());
         }
+    }
+
+
+    public List<Ticket> consulterTickets(Citoyen citoyen) {
+
+        if (citoyen == null) {
+            throw new IllegalArgumentException("Aucun citoyen connecté !");
+        }
+
+        String sql = """
+        SELECT numero, dateCreation, dateArrivee, heureArrivee, statut, serviceId
+        FROM ticket
+        WHERE citoyenId = ?
+        ORDER BY dateArrivee DESC, heureArrivee DESC
+        """;
+
+        List<Ticket> tickets = new ArrayList<>();
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, citoyen.getId());
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    int serviceId = rs.getInt("serviceId");
+                    Service service = new Service(serviceId, nomDuService(serviceId));
+
+                    tickets.add(new TicketNormal(
+                            rs.getString("numero"),
+                            citoyen,
+                            service,
+                            LocalDateTime.parse(rs.getString("dateCreation")),
+                            LocalDate.parse(rs.getString("dateArrivee")),
+                            LocalTime.parse(rs.getString("heureArrivee")),
+                            rs.getString("statut")));}}
+        } catch (SQLException e) {throw new RuntimeException("Erreur de lecture des tickets : " + e.getMessage());}
+
+        return tickets;
+    }
+    //TEMPORAIRE:à remplacer par la table service d'Eya
+    private String nomDuService(int id) {
+        return switch (id) {
+            case 1 -> "Passeport";
+            case 2 -> "Carte d'identité";
+            case 3 -> "Acte de naissance";
+            default -> "Service " + id;};
     }
 }
