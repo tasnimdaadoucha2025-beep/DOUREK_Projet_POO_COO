@@ -8,11 +8,25 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 
+import dourek.model.ticket.Ticket;
+import javafx.beans.property.SimpleStringProperty;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+
 public class MesTicketsController {
 
-    @FXML private Label messageLabel;
 
-    // ===== Menu =====
+    //Tableau
+    @FXML private TableView<Ticket> ticketsTable;
+    @FXML private TableColumn<Ticket, String> numeroColonne;
+    @FXML private TableColumn<Ticket, String> serviceColonne;
+    @FXML private TableColumn<Ticket, String> dateColonne;
+    @FXML private TableColumn<Ticket, String> heureColonne;
+    @FXML private TableColumn<Ticket, String> statutColonne;
+
+    @FXML private Button annulerButton;
+    @FXML private Label messageLabel;
+    //Menu
     @FXML private Button menuReserverButton;
     @FXML private Button mesTicketsButton;
     @FXML private Button profilButton;
@@ -20,10 +34,23 @@ public class MesTicketsController {
 
     @FXML
     public void initialize() {
-        // Menu
+        //Menu
         menuReserverButton.setOnAction(event -> naviguer("TicketView.fxml"));
         profilButton.setOnAction(event -> naviguer("ProfilView.fxml"));
         deconnexionButton.setOnAction(event -> naviguer("ConnexionView.fxml"));
+
+
+        //colonnes : quoi afficher dans chacune
+        numeroColonne.setCellValueFactory(ligne ->
+                new SimpleStringProperty(ligne.getValue().getNumero()));
+        serviceColonne.setCellValueFactory(ligne ->
+                new SimpleStringProperty(ligne.getValue().getService().getNom()));
+        dateColonne.setCellValueFactory(ligne ->
+                new SimpleStringProperty(ligne.getValue().getDateArrivee().toString()));
+        heureColonne.setCellValueFactory(ligne ->
+                new SimpleStringProperty(ligne.getValue().getHeureArrivee().toString()));
+        statutColonne.setCellValueFactory(ligne ->
+                new SimpleStringProperty(ligne.getValue().getStatut().name()));
     }
 
     private void afficherErreur(String texte) {
@@ -31,7 +58,7 @@ public class MesTicketsController {
         messageLabel.setStyle("-fx-text-fill: red;");
     }
 
-    // Change la page affichée dans la fenêtre
+    //change la page affichée dans la fenêtre
     private void naviguer(String fichierFxml) {
         try {
             Parent root = FXMLLoader.load(
