@@ -129,12 +129,18 @@ public class ServiceTicket {
 
     // Position = nombre de tickets en attente (même service, même jour)
     public int calculerPosition(Ticket ticket) {
-        String sql = "SELECT COUNT(*) FROM ticket WHERE serviceId = ? "
-                + "AND dateArrivee = ? AND statut = 'EN_ATTENTE'";
+        String sql = """
+        SELECT COUNT(*) FROM ticket
+        WHERE dateArrivee = ? AND statut = 'EN_ATTENTE'
+          AND guichetId = (SELECT guichetId FROM ticket
+                           WHERE numero = ? AND serviceId = ? AND dateArrivee = ?)
+        """;
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, ticket.getService().getId());
-            ps.setString(2, ticket.getDateArrivee().toString());
+            ps.setString(1, ticket.getDateArrivee().toString());
+            ps.setString(2, ticket.getNumero());
+            ps.setInt(3, ticket.getService().getId());
+            ps.setString(4, ticket.getDateArrivee().toString());
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? rs.getInt(1) : 0;
             }
