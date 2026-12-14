@@ -15,6 +15,8 @@ import javafx.scene.control.TableView;
 
 import dourek.Service.ServiceTicket;
 import dourek.model.utilisateur.Citoyen;
+import javafx.scene.control.Alert;
+import javafx.scene.control.ButtonType;
 
 public class MesTicketsController {
 
@@ -45,6 +47,7 @@ public class MesTicketsController {
         menuReserverButton.setOnAction(event -> naviguer("TicketView.fxml"));
         profilButton.setOnAction(event -> naviguer("ProfilView.fxml"));
         deconnexionButton.setOnAction(event -> naviguer("ConnexionView.fxml"));
+        annulerButton.setOnAction(event -> annuler());
 
 
         //colonnes : quoi afficher dans chacune
@@ -86,5 +89,37 @@ public class MesTicketsController {
             e.printStackTrace();
             afficherErreur("Impossible d'ouvrir la page.");
         }
+    }
+
+    private void annuler() {
+        Ticket ticket = ticketsTable.getSelectionModel().getSelectedItem();
+
+        if (ticket == null) {
+            afficherErreur("Veuillez sélectionner un ticket.");
+            return;
+        }
+
+        Alert confirmation = new Alert(Alert.AlertType.CONFIRMATION,
+                "Voulez-vous vraiment annuler le ticket " + ticket.getNumero() + " ?",
+                ButtonType.YES, ButtonType.NO);
+        confirmation.setTitle("Confirmation");
+        confirmation.setHeaderText(null);
+
+        if (confirmation.showAndWait().orElse(ButtonType.NO) != ButtonType.YES) {
+            return;
+        }
+
+        try {
+            serviceTicket.annulerTicket(ticket);
+            chargerTickets();
+            afficherSucces("Le ticket " + ticket.getNumero() + " a été annulé.");
+        } catch (RuntimeException e) {
+            afficherErreur(e.getMessage());
+        }
+    }
+
+    private void afficherSucces(String texte) {
+        messageLabel.setText(texte);
+        messageLabel.setStyle("-fx-text-fill: green;");
     }
 }
