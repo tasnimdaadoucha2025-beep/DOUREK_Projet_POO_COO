@@ -4,14 +4,18 @@ public abstract class Utilisateur {
 
     private int id;
     private String nom;
+    private String prenom;
     private String email;
     private String motDePasse;
 
-    public Utilisateur(int id, String nom, String email, String motDePasse) {
+    public Utilisateur(int id, String nom, String prenom,
+                       String email, String motDePasse) {
+
         setId(id);
         setNom(nom);
+        setPrenom(prenom);
         setEmail(email);
-        this.motDePasse = motDePasse;
+        setMotDePasse(motDePasse);
     }
 
     public int getId() {
@@ -19,10 +23,9 @@ public abstract class Utilisateur {
     }
 
     public void setId(int id) {
-        if(id > 0) {
+        if (id > 0) {
             this.id = id;
         }
-
     }
 
     public String getNom() {
@@ -30,10 +33,19 @@ public abstract class Utilisateur {
     }
 
     public void setNom(String nom) {
-        if(nom != null && nom.length() > 0) {
+        if (nom != null && !nom.trim().isEmpty()) {
             this.nom = nom;
         }
+    }
 
+    public String getPrenom() {
+        return prenom;
+    }
+
+    public void setPrenom(String prenom) {
+        if (prenom != null && !prenom.trim().isEmpty()) {
+            this.prenom = prenom;
+        }
     }
 
     public String getEmail() {
@@ -46,18 +58,29 @@ public abstract class Utilisateur {
         }
     }
 
-    public void setMotDePasse(String motDePasse) {
-        this.motDePasse = motDePasse;
+    public String getMotDePasse() {
+        return motDePasse;
     }
 
-    public void afficherProfil(){
-        System.out.println("ID: "+ getId() + "\n Nom : " + getNom() + "\n Email : " + getEmail());
+    public void setMotDePasse(String motDePasse) {
+        if (motDePasse != null && !motDePasse.trim().isEmpty()) {
+            this.motDePasse = motDePasse;
+        }
     }
+
+    public void afficherProfil() {
+        System.out.println(
+                "ID : " + getId()
+                        + "\nNom : " + getNom()
+                        + "\nPrénom : " + getPrenom()
+                        + "\nEmail : " + getEmail()
+        );
+    }
+
     public boolean seConnecter(String email, String mdp) {
         return this.email != null
                 && this.motDePasse != null
                 && this.email.equals(email)
                 && this.motDePasse.equals(mdp);
     }
-
 }

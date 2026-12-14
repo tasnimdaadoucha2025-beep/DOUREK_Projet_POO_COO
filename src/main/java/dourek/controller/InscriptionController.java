@@ -5,16 +5,25 @@ import dourek.Service.ServiceInscription;
 import dourek.model.utilisateur.Citoyen;
 
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
+
+import java.io.IOException;
 
 public class InscriptionController {
 
     @FXML
     private TextField nomField;
+
+    @FXML
+    private TextField prenomField;
 
     @FXML
     private TextField emailField;
@@ -46,17 +55,17 @@ public class InscriptionController {
 
     private void inscrire() {
         try {
-            // Récupérer les informations du formulaire
             String nom = nomField.getText();
+            String prenom = prenomField.getText();
             String email = emailField.getText();
             String motDePasse = motDePasseField.getText();
             String confirmation = confirmationField.getText();
             int age = Integer.parseInt(ageField.getText());
             boolean handicape = handicapCheckBox.isSelected();
 
-            // Appeler le service d'inscription
             Citoyen citoyen = service.inscrireCitoyen(
                     nom,
+                    prenom,
                     email,
                     motDePasse,
                     confirmation,
@@ -65,7 +74,9 @@ public class InscriptionController {
             );
 
             messageLabel.setText(
-                    "Inscription réussie ! Bienvenue " + citoyen.getNom()
+                    "Inscription réussie ! Bienvenue "
+                            + citoyen.getPrenom() + " "
+                            + citoyen.getNom()
             );
 
             messageLabel.setStyle("-fx-text-fill: green;");
@@ -79,6 +90,35 @@ public class InscriptionController {
 
             messageLabel.setText(e.getMessage());
             messageLabel.setStyle("-fx-text-fill: red;");
+        }
+    }
+
+    @FXML
+    private void handleGoToConnexion() {
+        try {
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/dourek/view/ConnexionView.fxml"
+                    )
+            );
+
+            Parent root = loader.load();
+
+            Stage stage = (Stage) inscrireButton
+                    .getScene().getWindow();
+
+            Scene scene = new Scene(root);
+
+            stage.setScene(scene);
+            stage.setTitle("DOUREK - Connexion");
+
+        } catch (IOException e) {
+            messageLabel.setText(
+                    "Erreur lors de l'ouverture de la page de connexion."
+            );
+
+            messageLabel.setStyle("-fx-text-fill: red;");
+            e.printStackTrace();
         }
     }
 }
