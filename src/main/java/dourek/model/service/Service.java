@@ -1,20 +1,23 @@
 package dourek.model.service;
 
 public class Service {
-    private int id;
+
+    private final int id;
     private String nom;
 
     public Service(int id, String nom) {
         this.id = id;
-        this.nom = nom;
+        setNom(nom);
     }
 
-    public int getId() {
-        return id;
-    }
+    public int getId() { return id; }
+    public String getNom() { return nom; }
 
-    public String getNom() {
-        return nom;
+    public void setNom(String nom) {
+        if (nom == null || nom.isBlank()) {
+            throw new IllegalArgumentException("Le nom du service est obligatoire !");
+        }
+        this.nom = nom.trim();
     }
 
     @Override
