@@ -116,7 +116,7 @@ public class TicketController {
 
             // 2. Afficher la confirmation
             numeroLabel.setText(ticket.getNumero());
-            guichetLabel.setText("Guichet : " + serviceChoisi.getId());
+            guichetLabel.setText("Guichet : " + serviceTicket.guichetDuTicket(ticket));
             statutLabel.setText("Statut : en attente");
             int position = serviceTicket.calculerPosition(ticket);
             int attente = (position - 1) * 10;   // 10 minutes par personne avant toi
