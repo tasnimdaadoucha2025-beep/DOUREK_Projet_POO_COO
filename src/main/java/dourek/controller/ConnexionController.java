@@ -68,14 +68,6 @@ public class ConnexionController {
 
                 titre = "DOUREK - Espace Administrateur";
 
-            } else if (role.equals("CITOYEN")) {
-
-                loader = new FXMLLoader(
-                        getClass().getResource(
-                                "/dourek/view/ProfilCitoyenView.fxml"));
-
-                titre = "DOUREK - Profil Citoyen";
-
             } else if (role.equals("AGENT")) {
 
                 loader = new FXMLLoader(
@@ -95,14 +87,9 @@ public class ConnexionController {
             Parent root = loader.load();
 
             // Transmission de l'email selon le rôle
-            if (role.equals("CITOYEN")) {
 
-                ProfilCitoyenController controller =
-                        loader.getController();
 
-                controller.setEmailConnecte(email);
-
-            } else if (role.equals("AGENT")) {
+            if (role.equals("AGENT")) {
 
                 ProfilAgentController controller =
                         loader.getController();
