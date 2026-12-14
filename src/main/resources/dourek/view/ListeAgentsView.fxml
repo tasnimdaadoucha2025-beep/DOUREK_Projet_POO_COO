@@ -33,17 +33,14 @@
                           -fx-font-weight: bold;
                           -fx-text-fill: white;"/>
 
-            <Label text="Administration"
+            <Label text="Administrateur"
                    style="-fx-font-size: 12px;
-                          -fx-text-fill: #C5D9E5;"/>
+              -fx-text-fill: #C5D9E5;"/>
 
-            <Region prefHeight="15"/>
-
-            <!-- Séparation -->
+            <!-- Ligne de séparation -->
             <Region prefHeight="1"
                     maxHeight="1"
                     style="-fx-background-color: #5F8CA3;"/>
-
             <Region prefHeight="10"/>
 
             <!-- Dashboard -->
