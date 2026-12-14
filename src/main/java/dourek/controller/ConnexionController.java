@@ -76,6 +76,14 @@ public class ConnexionController {
 
                 titre = "DOUREK - Profil Citoyen";
 
+            } else if (role.equals("AGENT")) {
+
+                loader = new FXMLLoader(
+                        getClass().getResource(
+                                "/dourek/view/ProfilAgentView.fxml"));
+
+                titre = "DOUREK - Profil Agent";
+
             } else {
 
                 messageLabel.setText(
@@ -86,10 +94,17 @@ public class ConnexionController {
             // Chargement de la vue
             Parent root = loader.load();
 
-            // Transmission de l'email au profil citoyen
+            // Transmission de l'email selon le rôle
             if (role.equals("CITOYEN")) {
 
                 ProfilCitoyenController controller =
+                        loader.getController();
+
+                controller.setEmailConnecte(email);
+
+            } else if (role.equals("AGENT")) {
+
+                ProfilAgentController controller =
                         loader.getController();
 
                 controller.setEmailConnecte(email);
@@ -102,7 +117,8 @@ public class ConnexionController {
 
             stage.setScene(new Scene(root));
             stage.setTitle(titre);
-
+            stage.setMaximized(true);
+            stage.show();
 
         } catch (IOException e) {
 
