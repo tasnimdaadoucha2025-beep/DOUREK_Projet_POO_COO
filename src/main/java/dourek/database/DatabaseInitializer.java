@@ -33,12 +33,19 @@ public class DatabaseInitializer {
                 agent_id INTEGER UNIQUE REFERENCES utilisateur(id)
             );
             """;
+        String sqlService = """
+            CREATE TABLE IF NOT EXISTS service (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nom TEXT NOT NULL UNIQUE
+            );
+            """;
 
         try (Connection con = DatabaseConnection.getConnection();
              Statement stmt = con.createStatement()) {
 
             // Création des tables si elles n'existent pas
             stmt.execute(sql);
+            stmt.execute(sqlService);
             stmt.execute(sqlGuichet);
 
             // Vérifier si la colonne prenom existe
