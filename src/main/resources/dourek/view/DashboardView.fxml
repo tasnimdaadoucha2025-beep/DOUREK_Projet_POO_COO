@@ -37,7 +37,7 @@
         <!-- Autres pages du menu (les boutons seront reliés plus tard) -->
         <Button text="Services" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
-        <Button text="Tickets" maxWidth="Infinity" prefHeight="38"
+        <Button text="Tickets" onAction="#handleTickets" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
         <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
