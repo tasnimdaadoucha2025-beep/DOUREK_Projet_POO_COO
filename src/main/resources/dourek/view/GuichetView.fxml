@@ -4,41 +4,67 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
+<HBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="dourek.controller.GuichetController"
-      spacing="12" prefWidth="650" prefHeight="550"
+      prefWidth="920" prefHeight="600"
       style="-fx-background-color: #F4F7FA;">
-    <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
 
-    <Label text="Gestion des guichets"
-           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+    <VBox spacing="6" prefWidth="220" minWidth="220" style="-fx-background-color: #245B78;">
+        <padding><Insets top="30" right="15" bottom="20" left="15"/></padding>
+        <Label text="DOUREK" style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Espace administrateur" style="-fx-text-fill: #C9DCE8;"/>
+        <Separator/>
+        <Button text="Dashboard" maxWidth="Infinity" prefHeight="40" onAction="#ouvrirDashboard"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <Button text="Services" maxWidth="Infinity" prefHeight="40"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <Button text="Tickets" maxWidth="Infinity" prefHeight="40"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <Button text="Guichets" maxWidth="Infinity" prefHeight="40"
+                style="-fx-background-color: white; -fx-text-fill: #245B78; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+        <Button text="Mon profil" maxWidth="Infinity" prefHeight="40"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <Region VBox.vgrow="ALWAYS"/>
+        <Button text="Déconnexion" maxWidth="Infinity" prefHeight="40"
+                style="-fx-background-color: transparent; -fx-text-fill: #F2A097;"/>
+    </VBox>
 
-    <TableView fx:id="table" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="numeroCol" text="Numéro" prefWidth="80"/>
-            <TableColumn fx:id="nomCol" text="Nom" prefWidth="160"/>
-            <TableColumn fx:id="serviceCol" text="Service" prefWidth="170"/>
-            <TableColumn fx:id="agentCol" text="Agent" prefWidth="170"/>
-        </columns>
-    </TableView>
+    <VBox spacing="12" HBox.hgrow="ALWAYS">
+        <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
 
-    <GridPane hgap="10" vgap="8">
-        <Label text="Numéro" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-        <TextField fx:id="numeroField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-        <Label text="Nom" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-        <TextField fx:id="nomField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-        <Label text="Service" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-        <ComboBox fx:id="serviceBox" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-        <Label text="Agent" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-        <ComboBox fx:id="agentBox" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-    </GridPane>
+        <Label text="Gestion des guichets"
+               style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
 
-    <HBox spacing="10">
-        <Button text="Ajouter" onAction="#ajouter"/>
-        <Button text="Modifier" onAction="#modifier"/>
-        <Button text="Supprimer" onAction="#supprimer"/>
-        <Button text="Vider" onAction="#vider"/>
-    </HBox>
+        <TextField fx:id="rechercheField"
+                   promptText="Rechercher : numéro, nom, service ou agent"/>
 
-    <Label fx:id="messageLabel" wrapText="true"/>
-</VBox>
+        <TableView fx:id="table" VBox.vgrow="ALWAYS">
+            <columns>
+                <TableColumn fx:id="numeroCol" text="Numéro" prefWidth="80"/>
+                <TableColumn fx:id="nomCol" text="Nom" prefWidth="160"/>
+                <TableColumn fx:id="serviceCol" text="Service" prefWidth="170"/>
+                <TableColumn fx:id="agentCol" text="Agent" prefWidth="170"/>
+            </columns>
+        </TableView>
+
+        <GridPane hgap="10" vgap="8">
+            <Label text="Numéro" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+            <TextField fx:id="numeroField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+            <Label text="Nom" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
+            <TextField fx:id="nomField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+            <Label text="Service" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+            <ComboBox fx:id="serviceBox" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+            <Label text="Agent" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
+            <ComboBox fx:id="agentBox" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+        </GridPane>
+
+        <HBox spacing="10">
+            <Button text="Ajouter" onAction="#ajouter"/>
+            <Button text="Modifier" onAction="#modifier"/>
+            <Button text="Supprimer" onAction="#supprimer"/>
+            <Button text="Vider" onAction="#vider"/>
+        </HBox>
+
+        <Label fx:id="messageLabel" wrapText="true"/>
+    </VBox>
+</HBox>
