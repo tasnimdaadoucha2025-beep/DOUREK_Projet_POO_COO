@@ -21,14 +21,17 @@ import javafx.stage.Stage;
 import java.time.LocalDate;
 import java.time.LocalTime;
 
+import dourek.Service.Session;
+
 public class TicketController {
 
     private final ServiceTicket serviceTicket = new ServiceTicket();
 
     // TEMPORAIRE : à remplacer par le citoyen connecté (Tasnim)
-    private final Citoyen citoyenConnecte =
-            new Citoyen(1, "Test", "test@dourek.tn", "test", 20, false);
+    //private final Citoyen citoyenConnecte=new Citoyen(1, "Test", "test@dourek.tn", "test", 20, false);
 
+    // Le citoyen connecté, gardé par la Session
+    private final Citoyen citoyenConnecte=Session.getCitoyenConnecte();
     // ===== Formulaire =====
     @FXML private ComboBox<Service> serviceComboBox;
     @FXML private DatePicker dateArriveePicker;
@@ -55,7 +58,9 @@ public class TicketController {
         reserverButton.setOnAction(event -> reserver());
         mesTicketsButton.setOnAction(event -> naviguer("MesTicketsView.fxml"));
         profilButton.setOnAction(event -> naviguer("ProfilView.fxml"));
-        deconnexionButton.setOnAction(event -> naviguer("ConnexionView.fxml"));
+        deconnexionButton.setOnAction(event -> {
+            Session.setCitoyenConnecte(null);
+            naviguer("ConnexionView.fxml");});
 
         //temporaire:à remplacer par la liste d'Eya
         serviceComboBox.getItems().addAll(

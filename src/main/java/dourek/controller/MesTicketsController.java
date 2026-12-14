@@ -1,5 +1,5 @@
 package dourek.controller;
-
+import dourek.Service.Session;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -22,9 +22,11 @@ public class MesTicketsController {
 
     private final ServiceTicket serviceTicket = new ServiceTicket();
 
-    // TEMPORAIRE : à remplacer par le citoyen connecté (Tasnim)
-    private final Citoyen citoyenConnecte =
-            new Citoyen(1, "Test", "test@dourek.tn", "test", 20, false);
+    //TEMPORAIRE : à remplacer par le citoyen connecté (Tasnim)
+    //private final Citoyen citoyenConnecte =new Citoyen(1, "Test", "test@dourek.tn", "test", 20, false);
+
+    // Le citoyen connecté, gardé par la Session
+    private final Citoyen citoyenConnecte = Session.getCitoyenConnecte();
     //Tableau
     @FXML private TableView<Ticket> ticketsTable;
     @FXML private TableColumn<Ticket, String> numeroColonne;
@@ -46,7 +48,10 @@ public class MesTicketsController {
         //Menu
         menuReserverButton.setOnAction(event -> naviguer("TicketView.fxml"));
         profilButton.setOnAction(event -> naviguer("ProfilView.fxml"));
-        deconnexionButton.setOnAction(event -> naviguer("ConnexionView.fxml"));
+        deconnexionButton.setOnAction(event -> {
+            Session.setCitoyenConnecte(null);
+            naviguer("ConnexionView.fxml");
+        });
         annulerButton.setOnAction(event -> annuler());
 
 
