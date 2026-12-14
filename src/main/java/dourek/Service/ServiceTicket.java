@@ -73,7 +73,7 @@ public class ServiceTicket {
                     }
                 }
             }
-
+            int guichetId = choisirGuichet(con, service.getId(), dateArrivee);
             // 2-Créer le ticket en mémoire
             String numero=String.format("T%03d", dejaPris + 1);
             Ticket ticket=new TicketNormal(numero,citoyen,service,dateArrivee,heureArrivee);
@@ -91,8 +91,7 @@ public class ServiceTicket {
                 ps.setString(4, ticket.getStatut().name());
                 ps.setInt(5, citoyen.getId());
                 ps.setInt(6, service.getId());
-                // TEMPORAIRE : un guichet par service
-                ps.setInt(7, service.getId());
+                ps.setInt(7, guichetId);
                 ps.setString(8, ticket.getHeureArrivee().toString());
                 ps.executeUpdate();
             }
@@ -102,6 +101,30 @@ public class ServiceTicket {
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de la réservation : " + e.getMessage());
         }
+    }
+    // Guichet du service avec un agent et le moins de tickets actifs ce jour-là
+    private int choisirGuichet(Connection con, int serviceId, LocalDate date) throws SQLException {
+        String sql = """
+        SELECT g.id
+        FROM guichet g
+        WHERE g.service_id = ? AND g.agent_id IS NOT NULL
+        ORDER BY (SELECT COUNT(*) FROM ticket t
+                  WHERE t.guichetId = g.id AND t.dateArrivee = ?
+                    AND t.statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS')),
+                 g.numero
+        LIMIT 1
+        """;
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, serviceId);
+            ps.setString(2, date.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        }
+        throw new IllegalStateException(
+                "Aucun guichet n'est disponible pour ce service pour le moment.");
     }
 
     // Position = nombre de tickets en attente (même service, même jour)
