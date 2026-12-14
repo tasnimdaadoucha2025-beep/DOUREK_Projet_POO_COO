@@ -33,6 +33,12 @@ public class DatabaseInitializer {
                 agent_id INTEGER UNIQUE REFERENCES utilisateur(id)
             );
             """;
+        String sqlService = """
+            CREATE TABLE IF NOT EXISTS service (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                nom TEXT NOT NULL UNIQUE
+            );
+            """;
 
         String sqlTicket = """
             CREATE TABLE IF NOT EXISTS ticket (
@@ -58,6 +64,7 @@ public class DatabaseInitializer {
 
             // Création des tables si elles n'existent pas
             stmt.execute(sql);
+            stmt.execute(sqlService);
             stmt.execute(sqlGuichet);
             stmt.execute(sqlTicket);
 
