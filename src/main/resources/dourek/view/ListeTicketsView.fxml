@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="dourek.controller.ListeTicketsController"
+            style="-fx-background-color: #EEF1F5;"
+            prefWidth="1100" prefHeight="600">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="220" minWidth="220" spacing="8"
+              style="-fx-background-color: #245B78;">
+            <padding>
+                <Insets top="25" right="15" bottom="25" left="15"/>
+            </padding>
+
+            <Label text="DOUREK"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Administrateur"
+                   style="-fx-font-size: 12px; -fx-text-fill: #BFD6E3;"/>
+
+            <Region prefHeight="1" maxHeight="1" style="-fx-background-color: #5F8CA3;"/>
+            <Region prefHeight="10"/>
+
+            <Button text="Dashboard" onAction="#ouvrirDashboard" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Services" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+
+            <!-- Tickets : page actuelle -->
+            <Button text="Tickets" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: white; -fx-text-fill: #245B78;
+                           -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Agents" onAction="#ouvrirAgents" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Déconnexion" onAction="#deconnecter" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: #F2A09A; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!-- CONTENU PRINCIPAL -->
+    <center>
+        <BorderPane>
+            <top>
+                <VBox spacing="4">
+                    <padding>
+                        <Insets top="28" right="28" bottom="0" left="28"/>
+                    </padding>
+                    <Label text="Gestion des tickets"
+                           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+                    <Label text="Tous les tickets enregistrés dans DOUREK."
+                           style="-fx-font-size: 13px; -fx-text-fill: #6B7C8C;"/>
+                </VBox>
+            </top>
+
+            <center>
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="15" right="30" bottom="30" left="30"/>
+                    </padding>
+
+                    <!-- Barre d'outils : recherche, filtre statut, actualiser -->
+                    <HBox spacing="10" alignment="CENTER_LEFT">
+                        <TextField fx:id="champRecherche"
+                                   promptText="Rechercher (numéro, citoyen, service...)"
+                                   prefWidth="320" prefHeight="36"/>
+                        <ComboBox fx:id="comboStatut" prefWidth="170" prefHeight="36"/>
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <Button text="Actualiser" onAction="#actualiser" prefHeight="36" prefWidth="120"
+                                style="-fx-background-color: #245B78; -fx-text-fill: white;
+                                       -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+                    </HBox>
+
+                    <!-- Table des tickets -->
+                    <TableView fx:id="tableTickets" VBox.vgrow="ALWAYS">
+                        <columns>
+                            <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                            <TableColumn fx:id="colNumero" text="Numéro" prefWidth="100"/>
+                            <TableColumn fx:id="colCitoyen" text="Citoyen" prefWidth="190"/>
+                            <TableColumn fx:id="colService" text="Service" prefWidth="150"/>
+                            <TableColumn fx:id="colGuichet" text="Guichet" prefWidth="80"/>
+                            <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
+                            <TableColumn fx:id="colDateCreation" text="Date création" prefWidth="130"/>
+                            <TableColumn fx:id="colDateArrivee" text="Date arrivée" prefWidth="110"/>
+                            <TableColumn fx:id="colHeureArrivee" text="Heure" prefWidth="80"/>
+                        </columns>
+                    </TableView>
+
+                    <Label fx:id="messageLabel" style="-fx-font-size: 13px; -fx-text-fill: #6B7C8C;"/>
+                </VBox>
+            </center>
+        </BorderPane>
+    </center>
+</BorderPane>
