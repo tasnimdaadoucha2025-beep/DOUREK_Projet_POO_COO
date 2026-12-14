@@ -8,75 +8,183 @@
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.layout.Region?>
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="dourek.controller.ListeAgentsController"
             style="-fx-background-color: #F4F6F9;"
-            prefWidth="900"
+            prefWidth="1100"
             prefHeight="600">
 
-    <top>
-        <VBox spacing="8">
+    <!-- SIDEBAR -->
+    <left>
+        <VBox spacing="12"
+              prefWidth="220"
+              style="-fx-background-color: #245B78;">
+
             <padding>
-                <Insets top="25" right="30" bottom="15" left="30"/>
+                <Insets top="25" right="15" bottom="20" left="15"/>
             </padding>
 
-            <Label text="Gestion des agents"
+            <!-- Logo / Nom de l'application -->
+            <Label text="DOUREK"
                    style="-fx-font-size: 24px;
                           -fx-font-weight: bold;
-                          -fx-text-fill: #173B67;"/>
+                          -fx-text-fill: white;"/>
 
-            <Label text="Consultez et gérez les agents de DOUREK."
-                   style="-fx-font-size: 14px;
-                          -fx-text-fill: #777777;"/>
+            <Label text="Administration"
+                   style="-fx-font-size: 12px;
+                          -fx-text-fill: #C5D9E5;"/>
+
+            <Region prefHeight="15"/>
+
+            <!-- Séparation -->
+            <Region prefHeight="1"
+                    maxHeight="1"
+                    style="-fx-background-color: #5F8CA3;"/>
+
+            <Region prefHeight="10"/>
+
+            <!-- Dashboard -->
+            <Button text="Dashboard"
+                    maxWidth="Infinity"
+                    prefHeight="38"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: white;
+                           -fx-cursor: hand;"/>
+
+            <!-- Services -->
+            <Button text="Services"
+                    maxWidth="Infinity"
+                    prefHeight="38"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: white;
+                           -fx-cursor: hand;"/>
+
+            <!-- Tickets -->
+            <Button text="Tickets"
+                    maxWidth="Infinity"
+                    prefHeight="38"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: white;
+                           -fx-cursor: hand;"/>
+
+            <!-- Guichets -->
+            <Button text="Guichets"
+                    maxWidth="Infinity"
+                    prefHeight="38"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: white;
+                           -fx-cursor: hand;"/>
+
+            <!-- Agents : page actuelle -->
+            <Button text="Agents"
+                    maxWidth="Infinity"
+                    prefHeight="38"
+                    style="-fx-background-color: white;
+                           -fx-text-fill: #245B78;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 8;
+                           -fx-cursor: hand;"/>
+
+            <!-- Mon profil -->
+            <Button text="Mon profil"
+                    maxWidth="Infinity"
+                    prefHeight="38"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: white;
+                           -fx-cursor: hand;"/>
+
+            <!-- Espace flexible -->
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <!-- Déconnexion -->
+            <Button text="Déconnexion"
+                    onAction="#deconnecter"
+                    maxWidth="Infinity"
+                    prefHeight="38"
+                    style="-fx-background-color: transparent;
+                           -fx-text-fill: #F2A09A;
+                           -fx-cursor: hand;"/>
+
         </VBox>
-    </top>
+    </left>
 
+    <!-- CONTENU PRINCIPAL -->
     <center>
-        <VBox spacing="15">
-            <padding>
-                <Insets top="15" right="30" bottom="30" left="30"/>
-            </padding>
+        <BorderPane>
 
-            <HBox alignment="CENTER_RIGHT">
-                <Button fx:id="ajouterAgentButton"
-                        text="+ Ajouter un agent"
-                        onAction="#handleAjouterAgent"
-                        prefHeight="40"
-                        style="-fx-background-color: #173B67;
-                               -fx-text-fill: white;
-                               -fx-font-weight: bold;
-                               -fx-background-radius: 8;
-                               -fx-cursor: hand;"/>
-            </HBox>
+            <!-- HEADER -->
+            <top>
+                <VBox spacing="8">
+                    <padding>
+                        <Insets top="25" right="30" bottom="15" left="30"/>
+                    </padding>
 
-            <TableView fx:id="tableAgents"
-                       VBox.vgrow="ALWAYS">
+                    <Label text="Gestion des agents"
+                           style="-fx-font-size: 24px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #173B67;"/>
 
-                <columns>
-                    <TableColumn fx:id="colId"
-                                 text="ID"
-                                 prefWidth="80"/>
+                    <Label text="Consultez et gérez les agents de DOUREK."
+                           style="-fx-font-size: 14px;
+                                  -fx-text-fill: #777777;"/>
+                </VBox>
+            </top>
 
-                    <TableColumn fx:id="colNom"
-                                 text="Nom de l'agent"
-                                 prefWidth="250"/>
+            <!-- TABLEAU -->
+            <center>
+                <VBox spacing="15">
+                    <padding>
+                        <Insets top="15" right="30" bottom="30" left="30"/>
+                    </padding>
 
-                    <TableColumn fx:id="colEmail"
-                                 text="Adresse email"
-                                 prefWidth="350"/>
+                    <!-- Bouton Ajouter -->
+                    <HBox alignment="CENTER_RIGHT">
+                        <Button fx:id="ajouterAgentButton"
+                                text="+ Ajouter un agent"
+                                onAction="#handleAjouterAgent"
+                                prefHeight="40"
+                                style="-fx-background-color: #173B67;
+                                       -fx-text-fill: white;
+                                       -fx-font-weight: bold;
+                                       -fx-background-radius: 8;
+                                       -fx-cursor: hand;"/>
+                    </HBox>
 
-                    <TableColumn fx:id="colRole"
-                                 text="Rôle"
-                                 prefWidth="150"/>
-                </columns>
+                    <!-- Table des agents -->
+                    <TableView fx:id="tableAgents"
+                               VBox.vgrow="ALWAYS">
 
-            </TableView>
+                        <columns>
+                            <TableColumn fx:id="colId"
+                                         text="ID"
+                                         prefWidth="80"/>
 
-            <Label fx:id="messageLabel"
-                   style="-fx-font-size: 13px;"/>
-        </VBox>
+                            <TableColumn fx:id="colNom"
+                                         text="Nom de l'agent"
+                                         prefWidth="250"/>
+
+                            <TableColumn fx:id="colEmail"
+                                         text="Adresse email"
+                                         prefWidth="350"/>
+
+                            <TableColumn fx:id="colRole"
+                                         text="Rôle"
+                                         prefWidth="150"/>
+                        </columns>
+
+                    </TableView>
+
+                    <!-- Message -->
+                    <Label fx:id="messageLabel"
+                           style="-fx-font-size: 13px;"/>
+
+                </VBox>
+            </center>
+
+        </BorderPane>
     </center>
 
 </BorderPane>
