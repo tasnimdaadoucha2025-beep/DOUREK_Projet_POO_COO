@@ -16,7 +16,7 @@ import java.time.LocalTime;
 
 import java.util.ArrayList;
 import java.util.List;
-
+import dourek.model.ticket.StatutTicket;
 public class ServiceTicket {
 
     public Ticket reserverTicket(Citoyen citoyen, Service service, LocalDate dateArrivee,
@@ -163,5 +163,40 @@ public class ServiceTicket {
             case 2 -> "Carte d'identité";
             case 3 -> "Acte de naissance";
             default -> "Service " + id;};
+    }
+
+    public void annulerTicket(Ticket ticket) {
+
+        if (ticket == null) {
+            throw new IllegalArgumentException("Aucun ticket sélectionné !");
+        }
+        if (ticket.getStatut() != StatutTicket.EN_ATTENTE) {
+            throw new IllegalStateException("Seul un ticket en attente peut être annulé.");
+        }
+
+        // Règle métier : passe le statut à ANNULE en mémoire
+        ticket.annuler();
+
+        String sql = """
+        UPDATE ticket SET statut = ?
+        WHERE numero = ? AND serviceId = ? AND dateArrivee = ?
+        AND statut = 'EN_ATTENTE'
+        """;
+
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, ticket.getStatut().name());
+            ps.setString(2, ticket.getNumero());
+            ps.setInt(3, ticket.getService().getId());
+            ps.setString(4, ticket.getDateArrivee().toString());
+
+            if (ps.executeUpdate() == 0) {
+                throw new IllegalStateException("Ce ticket ne peut plus être annulé.");
+            }
+
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur lors de l'annulation : " + e.getMessage());
+        }
     }
 }
