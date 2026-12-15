@@ -1,6 +1,7 @@
 package dourek.controller;
 
 import dourek.Service.DashboardService;
+import dourek.Service.Session;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -139,9 +140,37 @@ public class DashboardController {
     }
 
     //  méthodes de navigation inchangées
+    @FXML
+    private void ouvrirServices(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ServiceView.fxml");
+    }
 
+    @FXML
+    private void handleTickets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeTicketsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirGuichets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "GuichetView.fxml");
+    }
+
+    @FXML
+    private void ouvrirAgents(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeAgentsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirProfil(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ProfilAdministrateurView.fxml");
+    }
     @FXML
     private void actualiser() {
         initialize();
+    }
+    @FXML
+    private void deconnecter(ActionEvent event) {
+        Session.setEmailAdministrateurConnecte(null);
+        NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
     }
 }
