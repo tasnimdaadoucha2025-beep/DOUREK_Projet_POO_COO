@@ -6,8 +6,14 @@ import dourek.Service.ServiceTicketAdmin.LigneTicketAdmin;
 import dourek.Service.ServiceTicketAdmin.ServiceChoix;
 
 import javafx.beans.property.SimpleStringProperty;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
+import java.io.IOException;
 
 public class AdminTicketsController {
 
@@ -45,6 +51,7 @@ public class AdminTicketsController {
         charger();
     }
 
+    @FXML
     private void charger() {
         int serviceId = serviceFiltre.getValue().id();
         int serviceDuGuichet = guichetFiltre.getValue().serviceId();
@@ -56,6 +63,57 @@ public class AdminTicketsController {
             messageLabel.setText("");
         } catch (RuntimeException e) {
             messageLabel.setText(e.getMessage());
+        }
+    }
+
+    public void ouvrirDashboard(ActionEvent actionEvent) {
+        try {
+            // Charger la page Dashboard
+            Parent root = FXMLLoader.load(
+                    getClass().getResource("/dourek/view/AdminDashboard.fxml")
+            );
+
+            // Récupérer la fenêtre actuelle
+            Stage stage = (Stage) ((Node) actionEvent.getSource())
+                    .getScene().getWindow();
+
+            // Remplacer la page actuelle par le Dashboard
+            stage.getScene().setRoot(root);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    public void ouvrirAgents(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource("/dourek/view/ListeAgentsView.fxml")
+            );
+
+            Stage stage = (Stage) ((Node) event.getSource())
+                    .getScene().getWindow();
+
+            stage.getScene().setRoot(root);
+
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    @FXML
+    public void deconnecter(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource("/dourek/view/ConnexionView.fxml")
+            );
+
+            Stage stage = (Stage) ((Node) event.getSource())
+                    .getScene().getWindow();
+
+            stage.getScene().setRoot(root);
+
+        } catch (IOException e) {
+            e.printStackTrace();
         }
     }
 }

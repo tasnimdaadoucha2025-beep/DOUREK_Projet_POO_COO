@@ -14,7 +14,7 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/21"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="dourek.controller.ListeTicketsController"
+            fx:controller="dourek.controller.AdminTicketsController"
             style="-fx-background-color: #EEF1F5;"
             prefWidth="1100" prefHeight="600">
 
@@ -87,7 +87,7 @@
                                    prefWidth="320" prefHeight="36"/>
                         <ComboBox fx:id="comboStatut" prefWidth="170" prefHeight="36"/>
                         <Region HBox.hgrow="ALWAYS"/>
-                        <Button text="Actualiser" onAction="#actualiser" prefHeight="36" prefWidth="120"
+                        <Button text="Actualiser" onAction="#charger" prefHeight="36" prefWidth="120"
                                 style="-fx-background-color: #245B78; -fx-text-fill: white;
                                        -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
                     </HBox>
