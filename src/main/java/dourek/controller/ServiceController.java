@@ -19,6 +19,7 @@ public class ServiceController {
     @FXML
     public void initialize() {
         nomCol.setCellValueFactory(c -> new SimpleStringProperty(c.getValue().getNom()));
+        nomCol.prefWidthProperty().bind(table.widthProperty().subtract(2));
 
         // US-2.3 : le formulaire est pré-rempli quand on sélectionne un service
         table.getSelectionModel().selectedItemProperty().addListener((obs, ancien, s) -> {
