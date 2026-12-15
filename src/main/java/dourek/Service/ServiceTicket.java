@@ -219,7 +219,7 @@ public class ServiceTicket {
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
 
-            ps.setString(1, ticket.getStatut().name());
+            ps.setString(1, StatutTicket.ANNULE.name());
             ps.setString(2, ticket.getNumero());
             ps.setInt(3, ticket.getService().getId());
             ps.setString(4, ticket.getDateArrivee().toString());
