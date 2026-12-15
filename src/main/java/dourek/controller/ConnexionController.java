@@ -116,15 +116,19 @@ public class ConnexionController {
             // Chargement de la vue
             Parent root = loader.load();
 
-            // Transmission de l'email selon le rôle
-
-
+            // Transmission de l'email à l'agent
             if (role.equals("AGENT")) {
 
                 ProfilAgentController controller =
                         loader.getController();
 
                 controller.setEmailConnecte(email);
+            }
+
+// Enregistrement de l'email de l'administrateur connecté
+            if (role.equals("ADMINISTRATEUR")) {
+
+                Session.setEmailAdministrateurConnecte(email);
             }
 
             // Ouverture de la nouvelle interface

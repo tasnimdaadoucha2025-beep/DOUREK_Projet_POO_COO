@@ -1,6 +1,7 @@
 
 package dourek.controller;
 
+import dourek.Service.Session;
 import dourek.database.DatabaseConnection;
 
 import javafx.fxml.FXML;
@@ -46,6 +47,17 @@ public class ProfilAdministrateurController {
     public void setEmailConnecte(String email) {
         this.emailConnecte = email;
         chargerProfil();
+    }
+    @FXML
+    public void initialize() {
+
+        emailConnecte = Session.getEmailAdministrateurConnecte();
+
+        if (emailConnecte != null) {
+            chargerProfil();
+        } else {
+            messageLabel.setText("Aucun administrateur connecté.");
+        }
     }
 
     // Charger le profil depuis SQLite
@@ -222,6 +234,7 @@ public class ProfilAdministrateurController {
 
                     // Actualiser l'email de l'utilisateur connecté
                     emailConnecte = email;
+                    Session.setEmailAdministrateurConnecte(email);
 
                     afficherSucces(
                             "Profil modifié avec succès !");

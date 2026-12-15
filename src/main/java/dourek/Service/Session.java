@@ -12,4 +12,13 @@ public class Session {
     public static void setCitoyenConnecte(Citoyen citoyen) {
         citoyenConnecte=citoyen;
     }
+    private static String emailAdministrateurConnecte;
+
+    public static String getEmailAdministrateurConnecte() {
+        return emailAdministrateurConnecte;
+    }
+
+    public static void setEmailAdministrateurConnecte(String email) {
+        emailAdministrateurConnecte = email;
+    }
 }

@@ -9,7 +9,6 @@ public class Administrateur extends Utilisateur {
 
     @Override
     public void afficherProfil() {
-        System.out.println("=== Profil Administrateur ===");
         super.afficherProfil();
         System.out.println("Rôle : ADMINISTRATEUR");
     }
