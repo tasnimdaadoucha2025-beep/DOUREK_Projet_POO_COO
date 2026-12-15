@@ -108,56 +108,66 @@
 
             <!-- Camembert + graphique par service -->
             <HBox spacing="18">
-                <VBox spacing="4" prefWidth="360" minWidth="300"
+                <VBox spacing="8" prefWidth="380" minWidth="320"
                       style="-fx-background-color: white; -fx-background-radius: 12;
                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
                     <padding>
-                        <Insets top="10" right="12" bottom="12" left="12"/>
+                        <Insets top="14" right="16" bottom="14" left="16"/>
                     </padding>
-                    <PieChart fx:id="chartStatut" title="Répartition par statut"
-                              prefHeight="300" legendSide="BOTTOM"
-                              legendVisible="true" labelsVisible="false" animated="false"/>
-                    <Label text="Nombre de tickets dans chaque état (en attente, en cours, terminé…)."
-                           wrapText="true"
-                           style="-fx-font-size: 11px; -fx-text-fill: #8A9AA6; -fx-font-style: italic;"/>
+                    <Label text="Où en sont les tickets ?" wrapText="true"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+                    <Label text="À quoi ça sert : voir combien de tickets sont en attente, en cours ou terminés, pour savoir si la file avance." wrapText="true"
+                           style="-fx-font-size: 12px; -fx-text-fill: #6B7C8C;"/>
+                    <PieChart fx:id="chartStatut" prefHeight="230" minHeight="230"
+                              legendVisible="false" labelsVisible="false" animated="false"/>
+                    <VBox fx:id="legendeStatut" spacing="6"/>
+                    <Label fx:id="lblInsightStatut" wrapText="true" maxWidth="Infinity"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1F2D3A;
+                                  -fx-background-color: #EEF4F8; -fx-background-radius: 8; -fx-padding: 8 10 8 10;"/>
                 </VBox>
 
-                <VBox spacing="4" HBox.hgrow="ALWAYS"
+                <VBox spacing="8" HBox.hgrow="ALWAYS"
                       style="-fx-background-color: white; -fx-background-radius: 12;
                              -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
                     <padding>
-                        <Insets top="10" right="12" bottom="12" left="12"/>
+                        <Insets top="14" right="16" bottom="14" left="16"/>
                     </padding>
-                    <BarChart fx:id="chartService" title="Tickets par service"
-                              legendVisible="false" animated="false"
-                              categoryGap="30" prefHeight="300">
+                    <Label text="Quels services sont les plus demandés ?" wrapText="true"
+                           style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+                    <Label text="À quoi ça sert : repérer les services qui reçoivent le plus de clients pour y affecter plus d'agents." wrapText="true"
+                           style="-fx-font-size: 12px; -fx-text-fill: #6B7C8C;"/>
+                    <BarChart fx:id="chartService" legendVisible="false" animated="false"
+                              categoryGap="30" prefHeight="300" minHeight="300">
                         <xAxis><CategoryAxis label="Service"/></xAxis>
                         <yAxis><NumberAxis label="Nombre de tickets" minorTickVisible="false"
                                            tickUnit="1" forceZeroInRange="true"/></yAxis>
                     </BarChart>
-                    <Label text="Les services les plus sollicités : utile pour répartir les agents."
-                           wrapText="true"
-                           style="-fx-font-size: 11px; -fx-text-fill: #8A9AA6; -fx-font-style: italic;"/>
+                    <Label fx:id="lblInsightService" wrapText="true" maxWidth="Infinity"
+                           style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1F2D3A;
+                                  -fx-background-color: #EEF4F8; -fx-background-radius: 8; -fx-padding: 8 10 8 10;"/>
                 </VBox>
             </HBox>
 
             <!-- Graphique par jour -->
-            <VBox spacing="4"
+            <VBox spacing="8"
                   style="-fx-background-color: white; -fx-background-radius: 12;
-                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
                 <padding>
-                    <Insets top="10" right="12" bottom="12" left="12"/>
+                    <Insets top="14" right="16" bottom="14" left="16"/>
                 </padding>
-                <BarChart fx:id="chartJour" title="Tickets par jour"
-                          legendVisible="false" animated="false"
-                          categoryGap="30" prefHeight="280">
+                <Label text="Combien de clients chaque jour ?" wrapText="true"
+                       style="-fx-font-size: 16px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+                <Label text="À quoi ça sert : repérer les jours de forte affluence pour mieux planifier les agents et les guichets." wrapText="true"
+                       style="-fx-font-size: 12px; -fx-text-fill: #6B7C8C;"/>
+                <BarChart fx:id="chartJour" legendVisible="false" animated="false"
+                          categoryGap="30" prefHeight="300" minHeight="300">
                     <xAxis><CategoryAxis label="Jour"/></xAxis>
                     <yAxis><NumberAxis label="Nombre de tickets" minorTickVisible="false"
                                        tickUnit="1" forceZeroInRange="true"/></yAxis>
                 </BarChart>
-                <Label text="Évolution de l'affluence jour après jour : repérez les pics d'activité."
-                       wrapText="true"
-                       style="-fx-font-size: 11px; -fx-text-fill: #8A9AA6; -fx-font-style: italic;"/>
+                <Label fx:id="lblInsightJour" wrapText="true" maxWidth="Infinity"
+                       style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1F2D3A;
+                              -fx-background-color: #EEF4F8; -fx-background-radius: 8; -fx-padding: 8 10 8 10;"/>
             </VBox>
         </VBox>
     </ScrollPane>

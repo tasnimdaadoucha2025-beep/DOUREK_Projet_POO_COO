@@ -1,0 +1,103 @@
+/* ============================================================
+   dashboard.css : à placer dans le MÊME dossier que DashboardView.fxml
+   (src/main/resources/...)
+   ============================================================ */
+
+/* ---------- Texte par défaut sombre (évite le texte blanc invisible) ---------- */
+.chart {
+    -fx-background-color: transparent;
+}
+
+.chart-content {
+    -fx-padding: 8;
+}
+
+/* ---------- Titre des graphiques ---------- */
+.chart-title {
+    -fx-text-fill: #1F2D3A;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Axes : noms (« Service », « Nombre de tickets »...) ---------- */
+.axis-label {
+    -fx-text-fill: #1F2D3A;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+}
+
+/* ---------- Axes : graduations (0, 1, 2... et noms des services / jours) ---------- */
+.axis {
+    -fx-tick-label-fill: #1F2D3A;
+    -fx-tick-label-font-size: 12px;
+    -fx-tick-length: 5;
+}
+
+.axis-tick-mark,
+.axis-minor-tick-mark {
+    -fx-stroke: #9AA8B5;
+}
+
+/* Trait de l'axe */
+.chart-bar .axis,
+.axis:left,
+.axis:bottom {
+    -fx-border-color: #9AA8B5;
+}
+
+/* ---------- Quadrillage : seules les lignes horizontales, discrètes ---------- */
+.chart-horizontal-grid-lines {
+    -fx-stroke: #E3E8EE;
+    -fx-stroke-width: 1;
+}
+
+.chart-vertical-grid-lines {
+    -fx-stroke: transparent;
+}
+
+.chart-horizontal-zero-line {
+    -fx-stroke: #9AA8B5;
+}
+
+.chart-plot-background {
+    -fx-background-color: transparent;
+}
+
+/* ---------- Barres : coins légèrement arrondis ---------- */
+.chart-bar {
+    -fx-background-radius: 4 4 0 0;
+    -fx-bar-fill: #3A8DB5;
+}
+
+.chart-bar:hover {
+    -fx-opacity: 0.85;
+    -fx-cursor: hand;
+}
+
+/* ---------- Camembert ---------- */
+.chart-pie {
+    -fx-border-color: white;
+    -fx-border-width: 2;
+}
+
+.chart-pie:hover {
+    -fx-opacity: 0.9;
+    -fx-cursor: hand;
+}
+
+.chart-pie-label {
+    -fx-fill: #1F2D3A;
+    -fx-font-size: 12px;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #9AA8B5;
+}
+
+/* ---------- Infobulles ---------- */
+.tooltip {
+    -fx-background-color: #1F2D3A;
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+    -fx-background-radius: 6;
+}
