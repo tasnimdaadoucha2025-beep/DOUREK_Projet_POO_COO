@@ -7,7 +7,7 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 
-public abstract class Ticket {
+public abstract class Ticket implements  Annulable,Priorisable {
     protected String numero;
     protected Citoyen citoyen;
     protected Service service;
@@ -36,6 +36,7 @@ public abstract class Ticket {
     public LocalTime getHeureArrivee() { return heureArrivee; }
     public StatutTicket getStatut() { return statut; }
 
+    @Override
     public abstract double calculerPriorite();
 
     // Seuls les passages logiques sont autorisés
@@ -50,7 +51,7 @@ public abstract class Ticket {
         }
         statut = nouveau;
     }
-
+    @Override
     public void annuler() {
         changerStatut(StatutTicket.ANNULE);
     }
