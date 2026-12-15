@@ -2,8 +2,7 @@ package dourek.Service;
 
 import dourek.database.DatabaseConnection;
 import dourek.model.service.Service;
-import dourek.model.ticket.Ticket;
-import dourek.model.ticket.TicketNormal;
+import dourek.model.ticket.*;
 import dourek.model.utilisateur.Citoyen;
 
 import java.sql.Connection;
@@ -16,7 +15,7 @@ import java.time.LocalTime;
 
 import java.util.ArrayList;
 import java.util.List;
-import dourek.model.ticket.StatutTicket;
+
 public class ServiceTicket {
 
     public Ticket reserverTicket(Citoyen citoyen, Service service, LocalDate dateArrivee,
@@ -208,9 +207,6 @@ public class ServiceTicket {
             throw new IllegalStateException("Seul un ticket en attente peut être annulé.");
         }
 
-        // Règle métier : passe le statut à ANNULE en mémoire
-        ticket.annuler();
-
         String sql = """
         UPDATE ticket SET statut = ?
         WHERE numero = ? AND serviceId = ? AND dateArrivee = ?
@@ -228,7 +224,8 @@ public class ServiceTicket {
             if (ps.executeUpdate() == 0) {
                 throw new IllegalStateException("Ce ticket ne peut plus être annulé.");
             }
-
+            Annulable actionAnnulation = ticket;
+            actionAnnulation.annuler();
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de l'annulation : " + e.getMessage());
         }
@@ -251,5 +248,8 @@ public class ServiceTicket {
         } catch (SQLException e) {
             throw new RuntimeException("Erreur de lecture du guichet : " + e.getMessage());
         }
+    }
+    public double obtenirPriorite(Priorisable ticket) {
+        return ticket.calculerPriorite();
     }
 }
