@@ -53,14 +53,23 @@ public class AdminTicketsController {
 
     @FXML
     private void charger() {
+
+        if (serviceFiltre.getValue() == null ||
+                guichetFiltre.getValue() == null) {
+            return;
+        }
+
         int serviceId = serviceFiltre.getValue().id();
         int serviceDuGuichet = guichetFiltre.getValue().serviceId();
+
         try {
             table.getItems().setAll(service.listerTous().stream()
                     .filter(t -> serviceId == 0 || t.serviceId() == serviceId)
                     .filter(t -> serviceDuGuichet == 0 || t.serviceId() == serviceDuGuichet)
                     .toList());
+
             messageLabel.setText("");
+
         } catch (RuntimeException e) {
             messageLabel.setText(e.getMessage());
         }

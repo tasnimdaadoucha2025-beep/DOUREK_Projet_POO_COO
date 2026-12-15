@@ -36,7 +36,7 @@
 
             <Button text="Dashboard" onAction="#ouvrirDashboard" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Services" maxWidth="Infinity" prefHeight="38"
+            <Button text="Services" onAction="#ouvrirServices" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
 
             <!-- Tickets : page actuelle -->
@@ -44,11 +44,11 @@
                     style="-fx-background-color: white; -fx-text-fill: #245B78;
                            -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
-            <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
+            <Button text="Guichets" onAction="#ouvrirGuichets" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
             <Button text="Agents" onAction="#ouvrirAgent" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
+            <Button text="Mon profil" onAction="#ouvrirProfil" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
 
             <Region VBox.vgrow="ALWAYS"/>

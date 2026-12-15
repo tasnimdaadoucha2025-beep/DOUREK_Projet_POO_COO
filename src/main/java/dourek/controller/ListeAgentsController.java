@@ -23,6 +23,7 @@ import javafx.stage.Stage;
 import java.io.IOException;
 import java.sql.SQLException;
 import java.util.List;
+import javafx.event.ActionEvent;
 
 public class ListeAgentsController {
 
@@ -121,5 +122,34 @@ public class ListeAgentsController {
             messageLabel.setText("Erreur lors de l'ouverture du formulaire.");
             e.printStackTrace();
         }
+    }
+    @FXML
+    private void ouvrirDashboard(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "DashboardView.fxml");
+    }
+
+    @FXML
+    private void ouvrirServices(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ServiceView.fxml");
+    }
+
+    @FXML
+    private void handleTickets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeTicketsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirGuichets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "GuichetView.fxml");
+    }
+
+    @FXML
+    private void ouvrirProfil(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ProfilAdministrateurView.fxml");
+    }
+
+    @FXML
+    private void deconnecter(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
     }
 }
