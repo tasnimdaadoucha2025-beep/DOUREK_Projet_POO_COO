@@ -1,0 +1,250 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="dourek.controller.ProfilAgentController"
+            prefWidth="1100"
+            prefHeight="750"
+            style="-fx-background-color: #F4F7FA;">
+
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="299"
+              spacing="15"
+              style="-fx-background-color: #245B78;">
+
+            <padding>
+                <Insets top="20" right="17" bottom="10" left="17"/>
+            </padding>
+
+            <Label text="DOUREK"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 38px;
+                          -fx-font-weight: bold;"/>
+
+            <Label text="Agent"
+                   style="-fx-text-fill: white;
+                          -fx-font-size: 14px;"/>
+
+            <Separator/>
+
+            <Button text="Mon profil"
+                    maxWidth="Infinity"
+                    prefHeight="55"
+                    style="-fx-background-color: white;
+                           -fx-text-fill: #245B78;
+                           -fx-font-weight: bold;
+                           -fx-background-radius: 12;
+                           -fx-cursor: hand;"/>
+
+            <Button text="Mes tickets"
+                    maxWidth="Infinity"
+                    prefHeight="55"
+                    style="-fx-background-color: #426F89;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 12;
+                           -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Déconnexion"
+                    onAction="#deconnexion"
+                    maxWidth="Infinity"
+                    prefHeight="55"
+                    style="-fx-background-color: #506B88;
+                           -fx-text-fill: white;
+                           -fx-background-radius: 12;
+                           -fx-cursor: hand;"/>
+
+        </VBox>
+    </left>
+
+    <!-- CONTENU CENTRAL -->
+    <center>
+        <ScrollPane fitToWidth="true"
+                    hbarPolicy="NEVER"
+                    style="-fx-background-color: transparent;
+                           -fx-background: #F4F4F4;">
+
+            <VBox spacing="25"
+                  style="-fx-background-color: #F4F4F4;">
+
+                <padding>
+                    <Insets top="45" right="40" bottom="30" left="45"/>
+                </padding>
+
+                <!-- TITRE -->
+                <VBox spacing="12">
+
+                    <Label text="Mon profil"
+                           style="-fx-font-size: 34px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #245B78;"/>
+
+                    <Label text="Consultez et modifiez vos informations personnelles."
+                           style="-fx-font-size: 14px;
+                                  -fx-text-fill: #6B85A5;"/>
+
+                </VBox>
+
+                <!-- INFORMATIONS PERSONNELLES -->
+                <VBox spacing="20"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 16;
+                             -fx-padding: 35;">
+
+                    <VBox spacing="8">
+
+                        <Label text="Informations personnelles"
+                               style="-fx-font-size: 24px;
+                                      -fx-font-weight: bold;
+                                      -fx-text-fill: #245B78;"/>
+
+                        <Label text="Vos informations de compte DOUREK"
+                               style="-fx-font-size: 14px;
+                                      -fx-text-fill: #6B85A5;"/>
+
+                    </VBox>
+
+                    <Separator/>
+
+                    <VBox spacing="12">
+                        <Label text="Nom"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="nomField"
+                                   prefHeight="45"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Prénom"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="prenomField"
+                                   prefHeight="45"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Adresse email"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="emailField"
+                                   prefHeight="45"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Rôle"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="roleField"
+                                   editable="false"
+                                   prefHeight="45"
+                                   style="-fx-background-color: #E8F1F7;"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Guichet affecté"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="guichetField"
+                                   editable="false"
+                                   prefHeight="45"
+                                   style="-fx-background-color: #E8F1F7;"/>
+                    </VBox>
+
+                    <VBox spacing="12">
+                        <Label text="Service associé"
+                               style="-fx-font-weight: bold;"/>
+
+                        <TextField fx:id="serviceField"
+                                   editable="false"
+                                   prefHeight="45"
+                                   style="-fx-background-color: #E8F1F7;"/>
+                    </VBox>
+
+                </VBox>
+
+                <!-- SECURITE DU COMPTE -->
+                <VBox spacing="20"
+                      style="-fx-background-color: white;
+                             -fx-background-radius: 16;
+                             -fx-padding: 35;">
+
+                    <Label text="Sécurité du compte"
+                           style="-fx-font-size: 24px;
+                                  -fx-font-weight: bold;
+                                  -fx-text-fill: #245B78;"/>
+
+                    <Separator/>
+
+                    <!-- Ancien mot de passe -->
+                    <VBox spacing="12">
+
+                        <Label text="Ancien mot de passe"
+                               style="-fx-font-weight: bold;"/>
+
+                        <PasswordField fx:id="ancienMotDePasseField"
+                                       prefHeight="53"
+                                       promptText="Ancien mot de passe"/>
+
+                    </VBox>
+
+                    <!-- Nouveau mot de passe -->
+                    <VBox spacing="12">
+
+                        <Label text="Nouveau mot de passe"
+                               style="-fx-font-weight: bold;"/>
+
+                        <PasswordField fx:id="motDePasseField"
+                                       prefHeight="53"
+                                       promptText="Nouveau mot de passe"/>
+
+                    </VBox>
+
+                    <!-- Confirmation -->
+                    <VBox spacing="12">
+
+                        <Label text="Confirmer le nouveau mot de passe"
+                               style="-fx-font-weight: bold;"/>
+
+                        <PasswordField fx:id="confirmerMotDePasseField"
+                                       prefHeight="53"
+                                       promptText="Confirmer le mot de passe"/>
+
+                    </VBox>
+
+                </VBox>
+
+                <!-- BOUTONS SECURITE -->
+                <HBox spacing="20">
+
+                    <Button text="Enregistrer les modifications"
+                            onAction="#modifierMotDePasse"
+                            prefHeight="58"
+                            style="-fx-background-color: #245B78;
+                                   -fx-text-fill: white;
+                                   -fx-font-weight: bold;
+                                   -fx-background-radius: 10;
+                                   -fx-cursor: hand;"/>
+
+
+                    <Button text="Annuler"
+                            onAction="#annulerModificationsMotDePasse"
+                            prefHeight="58"
+                            style="-fx-background-color: #D9534F;
+                                   -fx-text-fill: white;
+                                   -fx-background-radius: 8;
+                                   -fx-padding: 10 20;"/>
+
+                </HBox>
+
+            </VBox>
+
+        </ScrollPane>
+    </center>
+
+</BorderPane>

@@ -1,36 +1,155 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
 <?import javafx.scene.chart.*?>
 
-<VBox spacing="15" style="-fx-padding: 20;"
-      xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
-      fx:controller="dourek.controller.DashboardController">
+<HBox xmlns="http://javafx.com/javafx" xmlns:fx="http://javafx.com/fxml"
+      fx:controller="dourek.controller.DashboardController"
+      prefWidth="1000" prefHeight="700"
+      style="-fx-background-color: #EEF1F5;
+             CHART_COLOR_1: #245B78; CHART_COLOR_2: #3A8DB5;
+             CHART_COLOR_3: #F2A09A; CHART_COLOR_4: #8FBCD4;">
 
-    <!-- Le titre de la page -->
-    <Label text="Tableau de bord" style="-fx-font-size: 22; -fx-font-weight: bold;"/>
 
-    <!-- Le total des tickets et le nombre d'agents actifs, côte à côte -->
-    <HBox spacing="40">
-        <Label fx:id="lblTotal"  style="-fx-font-size: 16;"/>
-        <Label fx:id="lblAgents" style="-fx-font-size: 16;"/>
-    </HBox>
+    <!-- ================= BARRE LATÉRALE (menu) ================= -->
+    <VBox prefWidth="220" minWidth="220" spacing="8"
+          style="-fx-background-color: #245B78;">
+        <padding>
+            <Insets top="25" right="15" bottom="25" left="15"/>
+        </padding>
 
-    <!-- Le camembert des statuts et le graphique par service, côte à côte -->
-    <HBox spacing="15">
-        <PieChart fx:id="chartStatut" title="Tickets par statut"
-                  prefWidth="400" prefHeight="300"/>
-        <BarChart fx:id="chartService" title="Tickets par service"
-                  legendVisible="false" prefWidth="450" prefHeight="300">
-            <xAxis><CategoryAxis/></xAxis>
-            <yAxis><NumberAxis/></yAxis>
-        </BarChart>
-    </HBox>
+        <Label text="DOUREK"
+               style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+        <Label text="Administrateur"
+               style="-fx-font-size: 12px; -fx-text-fill: #BFD6E3;"/>
 
-    <!-- Le graphique des tickets par jour -->
-    <BarChart fx:id="chartJour" title="Tickets par jour"
-              legendVisible="false" prefHeight="280">
-        <xAxis><CategoryAxis/></xAxis>
-        <yAxis><NumberAxis/></yAxis>
-    </BarChart>
-</VBox>
+        <!-- Petite ligne de séparation -->
+        <Region prefHeight="1" maxHeight="1"
+                style="-fx-background-color: #5F8CA3;"/>
+        <Region prefHeight="10"/>
+
+        <!-- Bouton de la page actuelle : fond blanc -->
+        <Button text="Dashboard" maxWidth="Infinity" prefHeight="38"
+                style="-fx-background-color: white; -fx-text-fill: #245B78;
+                       -fx-font-weight: bold; -fx-background-radius: 8;"/>
+
+        <!-- Autres pages du menu (les boutons seront reliés plus tard) -->
+        <Button text="Services" maxWidth="Infinity" prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <Button text="Tickets" onAction="#ouvrirTickets" maxWidth="Infinity" prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        <!-- Agents -->
+        <Button text="Agents"
+                maxWidth="Infinity"
+                prefHeight="38"
+                style="-fx-background-color: transparent;
+               -fx-text-fill: white;
+               -fx-cursor: hand;"/>
+        <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+
+        <!-- Espace vide qui pousse "Déconnexion" tout en bas -->
+        <Region VBox.vgrow="ALWAYS"/>
+
+        <!-- Bouton de déconnexion : appelle la méthode deconnecter() du contrôleur -->
+        <Button text="Déconnexion" onAction="#deconnecter"
+                maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
+                style="-fx-background-color: rgba(255,120,120,0.2); -fx-text-fill: #FFD0D0; -fx-background-radius: 8; -fx-cursor: hand;"/>
+    </VBox>
+
+    <!-- ================= CONTENU PRINCIPAL ================= -->
+    <ScrollPane HBox.hgrow="ALWAYS" fitToWidth="true"
+                style="-fx-background: transparent; -fx-background-color: transparent;">
+        <VBox spacing="18" style="-fx-background-color: #EEF1F5;">
+            <padding>
+                <Insets top="28" right="28" bottom="28" left="28"/>
+            </padding>
+
+            <!-- En-tête : titre à gauche, bouton Actualiser à droite -->
+            <HBox alignment="CENTER_LEFT" spacing="10">
+                <VBox spacing="4" HBox.hgrow="ALWAYS">
+                    <Label text="Tableau de bord"
+                           style="-fx-font-size: 26px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+                    <Label text="Suivez l'activité des tickets en un coup d'œil."
+                           style="-fx-font-size: 13px; -fx-text-fill: #6B7C8C;"/>
+                </VBox>
+                <Button text="Actualiser" onAction="#actualiser" prefHeight="36" prefWidth="120"
+                        style="-fx-background-color: #245B78; -fx-text-fill: white;
+                               -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+            </HBox>
+
+            <!-- Deux grandes cartes de chiffres -->
+            <HBox spacing="18">
+                <VBox spacing="6" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 12;
+                             -fx-border-color: #245B78 transparent transparent transparent;
+                             -fx-border-width: 4 0 0 0; -fx-border-radius: 12 12 0 0;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
+                    <padding>
+                        <Insets top="16" right="20" bottom="16" left="20"/>
+                    </padding>
+                    <Label text="TICKETS AU TOTAL"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6B7C8C;"/>
+                    <Label fx:id="lblTotal"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1F2D3A;"/>
+                </VBox>
+
+                <VBox spacing="6" HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 12;
+                             -fx-border-color: #3A8DB5 transparent transparent transparent;
+                             -fx-border-width: 4 0 0 0; -fx-border-radius: 12 12 0 0;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
+                    <padding>
+                        <Insets top="16" right="20" bottom="16" left="20"/>
+                    </padding>
+                    <Label text="AGENTS ACTIFS"
+                           style="-fx-font-size: 11px; -fx-font-weight: bold; -fx-text-fill: #6B7C8C;"/>
+                    <Label fx:id="lblAgents"
+                           style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #1F2D3A;"/>
+                </VBox>
+            </HBox>
+
+            <!-- Camembert et graphique par service, chacun dans une carte blanche -->
+            <HBox spacing="18">
+                <VBox prefWidth="300" minWidth="260"
+                      style="-fx-background-color: white; -fx-background-radius: 12;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <PieChart fx:id="chartStatut" title="Tickets par statut"
+                              prefHeight="280" legendSide="BOTTOM"/>
+                </VBox>
+
+                <VBox HBox.hgrow="ALWAYS"
+                      style="-fx-background-color: white; -fx-background-radius: 12;
+                             -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
+                    <padding>
+                        <Insets top="10" right="10" bottom="10" left="10"/>
+                    </padding>
+                    <BarChart fx:id="chartService" title="Tickets par service"
+                              legendVisible="false" prefHeight="280">
+                        <xAxis><CategoryAxis/></xAxis>
+                        <yAxis><NumberAxis/></yAxis>
+                    </BarChart>
+                </VBox>
+            </HBox>
+
+            <!-- Graphique par jour, pleine largeur -->
+            <VBox style="-fx-background-color: white; -fx-background-radius: 12;
+                         -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 10, 0, 0, 2);">
+                <padding>
+                    <Insets top="10" right="10" bottom="10" left="10"/>
+                </padding>
+                <BarChart fx:id="chartJour" title="Tickets par jour"
+                          legendVisible="false" prefHeight="260">
+                    <xAxis><CategoryAxis/></xAxis>
+                    <yAxis><NumberAxis/></yAxis>
+                </BarChart>
+            </VBox>
+        </VBox>
+    </ScrollPane>
+</HBox>

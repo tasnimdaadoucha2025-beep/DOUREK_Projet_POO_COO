@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns="http://javafx.com/javafx/21"
+      xmlns:fx="http://javafx.com/fxml/1"
+      fx:controller="dourek.controller.ConnexionController"
+      alignment="CENTER"
+      spacing="20"
+      prefWidth="1200"
+      prefHeight="750"
+      style="-fx-background-color: #F4F7FA;">
+
+    <padding>
+        <Insets top="50" right="60" bottom="50" left="60"/>
+    </padding>
+
+    <!-- Titre DOUREK -->
+    <Label text="DOUREK"
+           style="-fx-font-size: 38px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #286181;"/>
+
+    <!-- Titre de connexion -->
+    <Label text="Bienvenue chez DOUREK"
+           style="-fx-font-size: 24px;
+                  -fx-font-weight: bold;
+                  -fx-text-fill: #263238;"/>
+
+    <!-- Email -->
+    <Label text="Email"
+           style="-fx-font-size: 15px;
+                  -fx-text-fill: #263238;"/>
+
+    <TextField fx:id="emailField"
+               promptText="Entrez votre email"
+               prefHeight="40"
+               maxWidth="500"
+               style="-fx-font-size: 14px;"/>
+
+    <!-- Mot de passe -->
+    <Label text="Mot de passe"
+           style="-fx-font-size: 15px;
+                  -fx-text-fill: #263238;"/>
+
+    <PasswordField fx:id="motDePasseField"
+                   promptText="Entrez votre mot de passe"
+                   prefHeight="40"
+                   maxWidth="500"
+                   style="-fx-font-size: 14px;"/>
+
+    <!-- Message d'erreur -->
+    <Label fx:id="messageLabel"
+           text=""
+           style="-fx-font-size: 13px;
+                  -fx-text-fill: red;"/>
+
+    <!-- Bouton Connexion -->
+    <Button text="Se connecter"
+            fx:id="connexionButton"
+            onAction="#handleConnexion"
+            prefWidth="250"
+            prefHeight="50"
+            style="-fx-background-color: #286181;
+                   -fx-text-fill: white;
+                   -fx-font-size: 15px;
+                   -fx-background-radius: 4px;"/>
+
+</VBox>
