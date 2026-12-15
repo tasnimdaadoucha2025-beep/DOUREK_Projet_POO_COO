@@ -34,21 +34,22 @@
                 style="-fx-background-color: white; -fx-text-fill: #245B78;
                        -fx-font-weight: bold; -fx-background-radius: 8;"/>
 
-        <!-- Autres pages du menu (les boutons seront reliés plus tard) -->
-        <Button text="Services" maxWidth="Infinity" prefHeight="38"
+        <!-- Autres pages du menu  -->
+        <Button text="Services" onAction="#ouvrirServices" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
         <Button text="Tickets" onAction="#handleTickets" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
-        <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
+        <Button text="Guichets" onAction="#ouvrirGuichets" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
-        <!-- Agents -->
+
         <Button text="Agents"
+                onAction="#ouvrirAgents"
                 maxWidth="Infinity"
                 prefHeight="38"
                 style="-fx-background-color: transparent;
                -fx-text-fill: white;
                -fx-cursor: hand;"/>
-        <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
+        <Button text="Mon profil" onAction="#ouvrirProfil" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
 
         <!-- Espace vide qui pousse "Déconnexion" tout en bas -->

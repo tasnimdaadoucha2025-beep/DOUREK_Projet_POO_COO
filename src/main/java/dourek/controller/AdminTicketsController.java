@@ -66,54 +66,29 @@ public class AdminTicketsController {
         }
     }
 
-    public void ouvrirDashboard(ActionEvent actionEvent) {
-        try {
-            // Charger la page Dashboard
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/dourek/view/AdminDashboard.fxml")
-            );
-
-            // Récupérer la fenêtre actuelle
-            Stage stage = (Stage) ((Node) actionEvent.getSource())
-                    .getScene().getWindow();
-
-            // Remplacer la page actuelle par le Dashboard
-            stage.getScene().setRoot(root);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    @FXML
+    private void ouvrirDashboard(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "DashboardView.fxml");
     }
     @FXML
-    public void ouvrirAgents(ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/dourek/view/ListeAgentsView.fxml")
-            );
+    private void ouvrirServices(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ServiceView.fxml");
+    }
 
-            Stage stage = (Stage) ((Node) event.getSource())
-                    .getScene().getWindow();
-
-            stage.getScene().setRoot(root);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    @FXML
+    private void ouvrirGuichets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "GuichetView.fxml");
     }
     @FXML
-    public void deconnecter(ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/dourek/view/ConnexionView.fxml")
-            );
-
-            Stage stage = (Stage) ((Node) event.getSource())
-                    .getScene().getWindow();
-
-            stage.getScene().setRoot(root);
-
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+    private void ouvrirAgent(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeAgentsView.fxml");
+    }
+    @FXML
+    private void ouvrirProfil(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ProfilAdministrateurView.fxml");
+    }
+    @FXML
+    private void deconnecter(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
     }
 }
