@@ -1,6 +1,7 @@
 
 package dourek.controller;
 
+import dourek.Service.Session;
 import dourek.database.DatabaseConnection;
 
 import javafx.fxml.FXML;
@@ -12,6 +13,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import javafx.event.ActionEvent;
 
 public class ProfilAdministrateurController {
 
@@ -45,6 +47,17 @@ public class ProfilAdministrateurController {
     public void setEmailConnecte(String email) {
         this.emailConnecte = email;
         chargerProfil();
+    }
+    @FXML
+    public void initialize() {
+
+        emailConnecte = Session.getEmailAdministrateurConnecte();
+
+        if (emailConnecte != null) {
+            chargerProfil();
+        } else {
+            messageLabel.setText("Aucun administrateur connecté.");
+        }
     }
 
     // Charger le profil depuis SQLite
@@ -221,6 +234,7 @@ public class ProfilAdministrateurController {
 
                     // Actualiser l'email de l'utilisateur connecté
                     emailConnecte = email;
+                    Session.setEmailAdministrateurConnecte(email);
 
                     afficherSucces(
                             "Profil modifié avec succès !");
@@ -277,5 +291,40 @@ public class ProfilAdministrateurController {
         messageLabel.setStyle(
                 "-fx-text-fill: #28A745;"
                         + "-fx-font-size: 14px;");
+    }
+    // Navigation vers Dashboard
+    @FXML
+    private void ouvrirDashboard(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "DashboardView.fxml");
+    }
+
+    // Navigation vers Services
+    @FXML
+    private void ouvrirServices(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ServiceView.fxml");
+    }
+
+    // Navigation vers Tickets
+    @FXML
+    private void handleTickets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeTicketsView.fxml");
+    }
+
+    // Navigation vers Guichets
+    @FXML
+    private void ouvrirGuichets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "GuichetView.fxml");
+    }
+
+    // Navigation vers Agents
+    @FXML
+    private void ouvrirAgents(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeAgentsView.fxml");
+    }
+
+    // Déconnexion
+    @FXML
+    private void deconnecter(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
     }
 }

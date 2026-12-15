@@ -7,7 +7,7 @@ public class Citoyen extends Utilisateur {
 
     private int age;
     private boolean estHandicape;
-    //private List<Ticket> ticketsActifs;
+
 
 
     public Citoyen(int id, String nom, String prenom,
@@ -37,22 +37,7 @@ public class Citoyen extends Utilisateur {
         this.estHandicape = estHandicape;
     }
 
-   /*public List<Ticket> getTicketsActifs() {
-    return ticketsActifs;
-    }
 
-    public void setTicketsActifs(List<Ticket> ticketsActifs) {
-        this.ticketsActifs = ticketsActifs;
-    }
-
-    public Ticket prendreTicket(Service s) {
-
-        // À compléter après vérification du constructeur de Ticket
-        return null;
-    }
-    public void annulerTicket(Ticket t) {
-        ticketsActifs.remove(t);
-    }*/
 
 
 }

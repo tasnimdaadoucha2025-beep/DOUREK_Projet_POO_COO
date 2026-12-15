@@ -2,6 +2,7 @@
 package dourek.controller;
 
 import dourek.Service.ServiceInscription;
+import dourek.Service.Session;
 import dourek.model.utilisateur.Citoyen;
 
 import javafx.fxml.FXML;
@@ -53,16 +54,18 @@ public class InscriptionController {
         inscrireButton.setOnAction(event -> inscrire());
     }
 
+
     private void inscrire() {
         try {
-            String nom = nomField.getText();
-            String prenom = prenomField.getText();
-            String email = emailField.getText();
+            String nom = nomField.getText().trim();
+            String prenom = prenomField.getText().trim();
+            String email = emailField.getText().trim();
             String motDePasse = motDePasseField.getText();
             String confirmation = confirmationField.getText();
-            int age = Integer.parseInt(ageField.getText());
+            int age = Integer.parseInt(ageField.getText().trim());
             boolean handicape = handicapCheckBox.isSelected();
 
+            // Inscription du citoyen
             Citoyen citoyen = service.inscrireCitoyen(
                     nom,
                     prenom,
@@ -73,13 +76,28 @@ public class InscriptionController {
                     handicape
             );
 
-            messageLabel.setText(
-                    "Inscription réussie ! Bienvenue "
-                            + citoyen.getPrenom() + " "
-                            + citoyen.getNom()
+            // Enregistrement du citoyen dans la session
+            Session.setCitoyenConnecte(citoyen);
+
+            // Redirection directe vers le profil
+            FXMLLoader loader = new FXMLLoader(
+                    getClass().getResource(
+                            "/dourek/view/ProfilView.fxml"
+                    )
             );
 
-            messageLabel.setStyle("-fx-text-fill: green;");
+            Parent root = loader.load();
+
+            Stage stage = (Stage) inscrireButton
+                    .getScene()
+                    .getWindow();
+
+            Scene scene = new Scene(root);
+
+            stage.setScene(scene);
+            stage.setTitle("DOUREK - Espace Citoyen");
+            stage.setMaximized(true);
+            stage.show();
 
         } catch (NumberFormatException e) {
 
@@ -90,8 +108,10 @@ public class InscriptionController {
 
             messageLabel.setText(e.getMessage());
             messageLabel.setStyle("-fx-text-fill: red;");
+            e.printStackTrace();
         }
     }
+
 
     @FXML
     private void handleGoToConnexion() {

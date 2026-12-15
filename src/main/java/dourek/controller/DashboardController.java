@@ -64,15 +64,37 @@ public class DashboardController {
         graphique.getData().clear();
         graphique.getData().add(serie);
     }
+
     @FXML
     private void handleTickets(ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/dourek.view/AdminTicketsView.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.getScene().setRoot(root);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        NavigationAdmin.ouvrir(event, "ListeTicketsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirServices(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ServiceView.fxml");
+    }
+
+    @FXML
+    private void ouvrirGuichets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "GuichetView.fxml");
+    }
+
+    @FXML
+    private void ouvrirAgents(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeAgentsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirProfil(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ProfilAdministrateurView.fxml");
+    }
+    @FXML
+    private void deconnecter(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
+    }
+    @FXML
+    private void actualiser() {
+        initialize();
     }
 }

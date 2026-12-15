@@ -36,7 +36,7 @@
 
             <Button text="Dashboard" onAction="#ouvrirDashboard" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Services" maxWidth="Infinity" prefHeight="38"
+            <Button text="Services" onAction="#ouvrirServices" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
 
             <!-- Tickets : page actuelle -->
@@ -44,11 +44,11 @@
                     style="-fx-background-color: white; -fx-text-fill: #245B78;
                            -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
-            <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
+            <Button text="Guichets" onAction="#ouvrirGuichets" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Agents" onAction="#ouvrirAgents" maxWidth="Infinity" prefHeight="38"
+            <Button text="Agents" onAction="#ouvrirAgent" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
+            <Button text="Mon profil" onAction="#ouvrirProfil" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
 
             <Region VBox.vgrow="ALWAYS"/>
@@ -82,10 +82,13 @@
 
                     <!-- Barre d'outils : recherche, filtre statut, actualiser -->
                     <HBox spacing="10" alignment="CENTER_LEFT">
-                        <TextField fx:id="champRecherche"
-                                   promptText="Rechercher (numéro, citoyen, service...)"
-                                   prefWidth="320" prefHeight="36"/>
-                        <ComboBox fx:id="comboStatut" prefWidth="170" prefHeight="36"/>
+                        <ComboBox fx:id="serviceFiltre"
+                                  promptText="Filtrer par service"
+                                  prefWidth="200" prefHeight="36"/>
+
+                        <ComboBox fx:id="guichetFiltre"
+                                  promptText="Filtrer par guichet"
+                                  prefWidth="200" prefHeight="36"/>
                         <Region HBox.hgrow="ALWAYS"/>
                         <Button text="Actualiser" onAction="#charger" prefHeight="36" prefWidth="120"
                                 style="-fx-background-color: #245B78; -fx-text-fill: white;
@@ -93,17 +96,17 @@
                     </HBox>
 
                     <!-- Table des tickets -->
-                    <TableView fx:id="tableTickets" VBox.vgrow="ALWAYS">
+                    <TableView fx:id="table" VBox.vgrow="ALWAYS">
                         <columns>
                             <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
-                            <TableColumn fx:id="colNumero" text="Numéro" prefWidth="100"/>
-                            <TableColumn fx:id="colCitoyen" text="Citoyen" prefWidth="190"/>
-                            <TableColumn fx:id="colService" text="Service" prefWidth="150"/>
+                            <TableColumn fx:id="numeroCol" text="Numéro" prefWidth="100"/>
+                            <TableColumn fx:id="citoyenCol" text="Citoyen" prefWidth="190"/>
+                            <TableColumn fx:id="serviceCol" text="Service" prefWidth="150"/>
                             <TableColumn fx:id="colGuichet" text="Guichet" prefWidth="80"/>
-                            <TableColumn fx:id="colStatut" text="Statut" prefWidth="110"/>
-                            <TableColumn fx:id="colDateCreation" text="Date création" prefWidth="130"/>
+                            <TableColumn fx:id="statutCol" text="Statut" prefWidth="110"/>
+                            <TableColumn fx:id="dateCol" text="Date création" prefWidth="130"/>
                             <TableColumn fx:id="colDateArrivee" text="Date arrivée" prefWidth="110"/>
-                            <TableColumn fx:id="colHeureArrivee" text="Heure" prefWidth="80"/>
+                            <TableColumn fx:id="heureCol" text="Heure" prefWidth="80"/>
                         </columns>
                     </TableView>
 

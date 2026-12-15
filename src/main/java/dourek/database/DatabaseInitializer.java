@@ -9,7 +9,7 @@ import java.sql.PreparedStatement;
 public class DatabaseInitializer {
 
     public static void initialize() {
-
+        System.out.println(">>> DatabaseInitializer appelé !");
         String sql = """
             CREATE TABLE IF NOT EXISTS utilisateur (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -62,10 +62,14 @@ public class DatabaseInitializer {
 
         try (Connection con = DatabaseConnection.getConnection();
              Statement stmt = con.createStatement()) {
-
+            System.out.println("Base SQLite utilisée : "
+                    + con.getMetaData().getURL());
+            System.out.println("Chemin absolu : "
+                    + new java.io.File("dourek.db").getAbsolutePath());
             // Création des tables si elles n'existent pas
             stmt.execute(sql);
             stmt.execute(sqlService);
+            System.out.println(">>> Table service créée !");
             stmt.execute(sqlGuichet);
             stmt.execute(sqlTicket);
 

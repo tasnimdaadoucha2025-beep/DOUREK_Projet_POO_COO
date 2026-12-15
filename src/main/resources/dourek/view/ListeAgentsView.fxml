@@ -45,6 +45,7 @@
 
             <!-- Dashboard -->
             <Button text="Dashboard"
+                    onAction="#ouvrirDashboard"
                     maxWidth="Infinity"
                     prefHeight="38"
                     style="-fx-background-color: transparent;
@@ -53,6 +54,7 @@
 
             <!-- Services -->
             <Button text="Services"
+                    onAction="#ouvrirServices"
                     maxWidth="Infinity"
                     prefHeight="38"
                     style="-fx-background-color: transparent;
@@ -61,6 +63,7 @@
 
             <!-- Tickets -->
             <Button text="Tickets"
+                    onAction="#handleTickets"
                     maxWidth="Infinity"
                     prefHeight="38"
                     style="-fx-background-color: transparent;
@@ -70,6 +73,7 @@
             <!-- Guichets -->
             <Button text="Guichets"
                     maxWidth="Infinity"
+                    onAction="#ouvrirGuichets"
                     prefHeight="38"
                     style="-fx-background-color: transparent;
                            -fx-text-fill: white;
@@ -87,6 +91,7 @@
 
             <!-- Mon profil -->
             <Button text="Mon profil"
+                    onAction="#ouvrirProfil"
                     maxWidth="Infinity"
                     prefHeight="38"
                     style="-fx-background-color: transparent;

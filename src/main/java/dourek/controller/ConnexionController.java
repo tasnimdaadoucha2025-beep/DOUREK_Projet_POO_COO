@@ -11,7 +11,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
-
+import dourek.model.utilisateur.Citoyen;
+import dourek.Service.Session;
 import java.io.IOException;
 
 public class ConnexionController {
@@ -53,6 +54,20 @@ public class ConnexionController {
                     "Email ou mot de passe incorrect.");
             return;
         }
+        // Récupération et stockage du citoyen connecté
+        if (role.equals("CITOYEN")) {
+
+            Citoyen citoyen = serviceAuthentification
+                    .getCitoyenByEmail(email);
+
+            if (citoyen == null) {
+                messageLabel.setText(
+                        "Impossible de récupérer les informations du citoyen.");
+                return;
+            }
+
+            Session.setCitoyenConnecte(citoyen);
+        }
 
         try {
 
@@ -64,7 +79,9 @@ public class ConnexionController {
 
                 loader = new FXMLLoader(
                         getClass().getResource(
-                                "/dourek/view/DashboardView.fxml"));
+                                "/dourek/view/DashboardView.fxml"
+                        )
+                );
 
                 titre = "DOUREK - Espace Administrateur";
 
@@ -72,29 +89,46 @@ public class ConnexionController {
 
                 loader = new FXMLLoader(
                         getClass().getResource(
-                                "/dourek/view/ProfilAgentView.fxml"));
+                                "/dourek/view/ProfilAgentView.fxml"
+                        )
+                );
 
                 titre = "DOUREK - Profil Agent";
+
+            } else if (role.equals("CITOYEN")) {
+
+                loader = new FXMLLoader(
+                        getClass().getResource(
+                                "/dourek/view/ProfilView.fxml"
+                        )
+                );
+
+                titre = "DOUREK - Espace Citoyen";
 
             } else {
 
                 messageLabel.setText(
-                        "Rôle utilisateur non reconnu.");
+                        "Rôle utilisateur non reconnu."
+                );
                 return;
             }
 
             // Chargement de la vue
             Parent root = loader.load();
 
-            // Transmission de l'email selon le rôle
-
-
+            // Transmission de l'email à l'agent
             if (role.equals("AGENT")) {
 
                 ProfilAgentController controller =
                         loader.getController();
 
                 controller.setEmailConnecte(email);
+            }
+
+// Enregistrement de l'email de l'administrateur connecté
+            if (role.equals("ADMINISTRATEUR")) {
+
+                Session.setEmailAdministrateurConnecte(email);
             }
 
             // Ouverture de la nouvelle interface

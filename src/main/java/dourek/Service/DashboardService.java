@@ -30,10 +30,11 @@ public class DashboardService {
     // Compte combien de tickets ont été pris chaque jour, du plus ancien au plus récent.
     public Map<String, Integer> ticketsParJour() throws SQLException {
         return compter(
-                "SELECT date(dateHeure) AS jour, COUNT(*) " +
+                "SELECT date(dateArrivee) AS jour, COUNT(*) " +
                         "FROM ticket " +
                         "GROUP BY jour " +
-                        "ORDER BY jour");
+                        "ORDER BY jour"
+        );
     }
 
     // Donne le nombre total de tickets enregistrés dans la base.
@@ -41,11 +42,12 @@ public class DashboardService {
         return compterUn("SELECT COUNT(*) FROM ticket");
     }
 
-    // Donne le nombre d'agents qui sont affectés à un guichet.
+    // Donne le nombre d'agents affectés à un guichet.
     public int agentsActifs() throws SQLException {
         return compterUn(
-                "SELECT COUNT(DISTINCT agentId) FROM guichet " +
-                        "WHERE agentId IS NOT NULL");
+                "SELECT COUNT(DISTINCT agent_id) FROM guichet " +
+                        "WHERE agent_id IS NOT NULL"
+        );
     }
 
     // Ouvre la connexion à la base dourek.db, ou lance une erreur claire si elle échoue.

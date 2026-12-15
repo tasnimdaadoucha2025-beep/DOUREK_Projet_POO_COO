@@ -33,6 +33,7 @@
             <Separator/>
 
             <Button text="Mon profil"
+                    onAction="#afficherProfil"
                     maxWidth="Infinity"
                     prefHeight="55"
                     style="-fx-background-color: white;

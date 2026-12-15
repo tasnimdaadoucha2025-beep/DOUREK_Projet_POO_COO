@@ -65,15 +65,8 @@ public class GuichetController {
     }
 
     @FXML
-    private void ouvrirDashboard() {
-        try {
-            Parent vue = FXMLLoader.load(
-                    getClass().getResource("/dourek/view/DashboardView.fxml"));
-            table.getScene().setRoot(vue);
-        } catch (IOException | RuntimeException e) {
-            messageLabel.setText("Impossible d'ouvrir le dashboard.");
-            messageLabel.setStyle("-fx-text-fill: red;");
-        }
+    private void ouvrirDashboard(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "DashboardView.fxml");
     }
 
     @FXML
@@ -174,13 +167,25 @@ public class GuichetController {
     }
     @FXML
     private void handleTickets(ActionEvent event) {
-        try {
-            Parent root = FXMLLoader.load(
-                    getClass().getResource("/dourek.view/AdminTicketsView.fxml"));
-            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-            stage.getScene().setRoot(root);
-        } catch (IOException e) {
-            e.printStackTrace();
-        }
+        NavigationAdmin.ouvrir(event, "ListeTicketsView.fxml");
+    }
+    @FXML
+    private void ouvrirServices(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ServiceView.fxml");
+    }
+
+    @FXML
+    private void ouvrirAgents(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeAgentsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirProfil(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ProfilAdministrateurView.fxml");
+    }
+
+    @FXML
+    private void deconnecter(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
     }
 }

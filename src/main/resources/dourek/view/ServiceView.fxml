@@ -27,7 +27,7 @@
                     style="-fx-background-color: #5F8CA3;"/>
             <Region prefHeight="10"/>
 
-            <Button text="Dashboard" maxWidth="Infinity" prefHeight="38"
+            <Button text="Dashboard"  onAction="#ouvrirDashboard" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
 
             <!-- Services : page actuelle -->
@@ -35,18 +35,18 @@
                     style="-fx-background-color: white; -fx-text-fill: #245B78;
                            -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
 
-            <Button text="Tickets" maxWidth="Infinity" prefHeight="38"
+            <Button text="Tickets" onAction="#handleTickets" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
+            <Button text="Guichets" onAction="#ouvrirGuichets" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Agents" maxWidth="Infinity" prefHeight="38"
+            <Button text="Agents"  onAction="#ouvrirAgents" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
-            <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
+            <Button text="Mon profil" onAction="#ouvrirProfil" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
 
             <Region VBox.vgrow="ALWAYS"/>
 
-            <Button text="Déconnexion" maxWidth="Infinity" prefHeight="38"
+            <Button text="Déconnexion" onAction="#deconnecter" maxWidth="Infinity" prefHeight="38"
                     style="-fx-background-color: transparent; -fx-text-fill: #F2A09A; -fx-cursor: hand;"/>
         </VBox>
     </left>

@@ -3,9 +3,12 @@ package dourek.controller;
 import dourek.Service.ServiceService;
 import dourek.model.service.Service;
 
+
 import javafx.beans.property.SimpleStringProperty;
 import javafx.fxml.FXML;
 import javafx.scene.control.*;
+
+import javafx.event.ActionEvent;
 
 public class ServiceController {
 
@@ -100,4 +103,35 @@ public class ServiceController {
         messageLabel.setText(e.getMessage());
         messageLabel.setStyle("-fx-text-fill: red;");
     }
+
+    @FXML
+    private void ouvrirDashboard(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "DashboardView.fxml");
+    }
+
+    @FXML
+    private void handleTickets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeTicketsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirGuichets(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "GuichetView.fxml");
+    }
+
+    @FXML
+    private void ouvrirAgents(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ListeAgentsView.fxml");
+    }
+
+    @FXML
+    private void ouvrirProfil(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ProfilAdministrateurView.fxml");
+    }
+
+    @FXML
+    private void deconnecter(ActionEvent event) {
+        NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
+    }
+
 }
