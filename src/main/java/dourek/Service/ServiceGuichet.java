@@ -53,7 +53,8 @@ public class ServiceGuichet {
     }
 
     public List<Option> listerAgents() {
-        return listerOptions("SELECT id, nom FROM utilisateur WHERE role = 'AGENT' ORDER BY nom");
+        return listerOptions("SELECT id, TRIM(COALESCE(prenom || ' ', '') || nom) "
+                + "FROM utilisateur WHERE role = 'AGENT' ORDER BY nom");
     }
 
     private boolean aDesTicketsActifs(int guichetId) {
