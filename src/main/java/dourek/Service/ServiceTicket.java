@@ -73,7 +73,7 @@ public class ServiceTicket {
                     }
                 }
             }
-
+            int guichetId = choisirGuichet(con, service.getId(), dateArrivee);
             // 2-Créer le ticket en mémoire
             String numero=String.format("T%03d", dejaPris + 1);
             Ticket ticket=new TicketNormal(numero,citoyen,service,dateArrivee,heureArrivee);
@@ -91,8 +91,7 @@ public class ServiceTicket {
                 ps.setString(4, ticket.getStatut().name());
                 ps.setInt(5, citoyen.getId());
                 ps.setInt(6, service.getId());
-                // TEMPORAIRE : un guichet par service
-                ps.setInt(7, service.getId());
+                ps.setInt(7, guichetId);
                 ps.setString(8, ticket.getHeureArrivee().toString());
                 ps.executeUpdate();
             }
@@ -103,15 +102,45 @@ public class ServiceTicket {
             throw new RuntimeException("Erreur lors de la réservation : " + e.getMessage());
         }
     }
+    // Guichet du service avec un agent et le moins de tickets actifs ce jour-là
+    private int choisirGuichet(Connection con, int serviceId, LocalDate date) throws SQLException {
+        String sql = """
+        SELECT g.id
+        FROM guichet g
+        WHERE g.service_id = ? AND g.agent_id IS NOT NULL
+        ORDER BY (SELECT COUNT(*) FROM ticket t
+                  WHERE t.guichetId = g.id AND t.dateArrivee = ?
+                    AND t.statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS')),
+                 g.numero
+        LIMIT 1
+        """;
+        try (PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, serviceId);
+            ps.setString(2, date.toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    return rs.getInt(1);
+                }
+            }
+        }
+        throw new IllegalStateException(
+                "Aucun guichet n'est disponible pour ce service pour le moment.");
+    }
 
     // Position = nombre de tickets en attente (même service, même jour)
     public int calculerPosition(Ticket ticket) {
-        String sql = "SELECT COUNT(*) FROM ticket WHERE serviceId = ? "
-                + "AND dateArrivee = ? AND statut = 'EN_ATTENTE'";
+        String sql = """
+        SELECT COUNT(*) FROM ticket
+        WHERE dateArrivee = ? AND statut = 'EN_ATTENTE'
+          AND guichetId = (SELECT guichetId FROM ticket
+                           WHERE numero = ? AND serviceId = ? AND dateArrivee = ?)
+        """;
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql)) {
-            ps.setInt(1, ticket.getService().getId());
-            ps.setString(2, ticket.getDateArrivee().toString());
+            ps.setString(1, ticket.getDateArrivee().toString());
+            ps.setString(2, ticket.getNumero());
+            ps.setInt(3, ticket.getService().getId());
+            ps.setString(4, ticket.getDateArrivee().toString());
             try (ResultSet rs = ps.executeQuery()) {
                 return rs.next() ? rs.getInt(1) : 0;
             }
@@ -142,7 +171,12 @@ public class ServiceTicket {
             try (ResultSet rs = ps.executeQuery()) {
                 while (rs.next()) {
                     int serviceId = rs.getInt("serviceId");
-                    Service service = new Service(serviceId, nomDuService(serviceId));
+                    String nom = new ServiceService().lister().stream()
+                            .filter(s -> s.getId() == serviceId)
+                            .map(Service::getNom)
+                            .findFirst()
+                            .orElse("Service " + serviceId);
+                    Service service = new Service(serviceId, nom);
 
                     tickets.add(new TicketNormal(
                             rs.getString("numero"),
@@ -197,6 +231,25 @@ public class ServiceTicket {
 
         } catch (SQLException e) {
             throw new RuntimeException("Erreur lors de l'annulation : " + e.getMessage());
+        }
+    }
+    public String guichetDuTicket(Ticket ticket) {
+        String sql = """
+        SELECT g.numero, g.nom
+        FROM ticket t
+        JOIN guichet g ON g.id = t.guichetId
+        WHERE t.numero = ? AND t.serviceId = ? AND t.dateArrivee = ?
+        """;
+        try (Connection con = DatabaseConnection.getConnection();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, ticket.getNumero());
+            ps.setInt(2, ticket.getService().getId());
+            ps.setString(3, ticket.getDateArrivee().toString());
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next() ? rs.getString(1) + " - " + rs.getString(2) : "non affecté";
+            }
+        } catch (SQLException e) {
+            throw new RuntimeException("Erreur de lecture du guichet : " + e.getMessage());
         }
     }
 }

@@ -42,12 +42,13 @@
                            -fx-cursor: hand;"/>
 
             <Button text="Mes tickets"
+                    onAction="#ouvrirMesTickets"
                     maxWidth="Infinity"
                     prefHeight="55"
                     style="-fx-background-color: #426F89;
-                           -fx-text-fill: white;
-                           -fx-background-radius: 12;
-                           -fx-cursor: hand;"/>
+               -fx-text-fill: white;
+               -fx-background-radius: 12;
+               -fx-cursor: hand;"/>
 
             <Region VBox.vgrow="ALWAYS"/>
 

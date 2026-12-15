@@ -37,7 +37,7 @@
         <!-- Autres pages du menu (les boutons seront reliés plus tard) -->
         <Button text="Services" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
-        <Button text="Tickets" onAction="#ouvrirTickets" maxWidth="Infinity" prefHeight="38"
+        <Button text="Tickets" onAction="#handleTickets" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
         <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
@@ -55,9 +55,8 @@
         <Region VBox.vgrow="ALWAYS"/>
 
         <!-- Bouton de déconnexion : appelle la méthode deconnecter() du contrôleur -->
-        <Button text="Déconnexion" onAction="#deconnecter"
-                maxWidth="Infinity" alignment="CENTER_LEFT" prefHeight="38"
-                style="-fx-background-color: rgba(255,120,120,0.2); -fx-text-fill: #FFD0D0; -fx-background-radius: 8; -fx-cursor: hand;"/>
+        <Button text="Déconnexion" onAction="#deconnecter" maxWidth="Infinity" prefHeight="38"
+                style="-fx-background-color: transparent; -fx-text-fill: #F2A09A; -fx-cursor: hand;"/>
     </VBox>
 
     <!-- ================= CONTENU PRINCIPAL ================= -->

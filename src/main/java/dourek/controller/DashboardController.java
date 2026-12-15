@@ -1,5 +1,10 @@
 package dourek.controller;
-
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
+import java.io.IOException;
 import dourek.Service.DashboardService;
 
 import javafx.fxml.FXML;
@@ -58,5 +63,16 @@ public class DashboardController {
         }
         graphique.getData().clear();
         graphique.getData().add(serie);
+    }
+    @FXML
+    private void handleTickets(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource("/dourek.view/AdminTicketsView.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }
