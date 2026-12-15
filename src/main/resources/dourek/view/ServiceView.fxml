@@ -4,32 +4,91 @@
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
 
-<VBox xmlns:fx="http://javafx.com/fxml"
-      fx:controller="dourek.controller.ServiceController"
-      spacing="12" prefWidth="650" prefHeight="550"
-      style="-fx-background-color: #F4F7FA;">
-    <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="dourek.controller.ServiceController"
+            prefWidth="1200" prefHeight="750"
+            style="-fx-background-color: #EEF1F5;">
 
-    <Label text="Gestion des services"
-           style="-fx-font-size: 22px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+    <!-- SIDEBAR -->
+    <left>
+        <VBox prefWidth="220" minWidth="220" spacing="8"
+              style="-fx-background-color: #245B78;">
+            <padding>
+                <Insets top="25" right="15" bottom="25" left="15"/>
+            </padding>
 
-    <TableView fx:id="table" VBox.vgrow="ALWAYS">
-        <columns>
-            <TableColumn fx:id="nomCol" text="Nom du service" prefWidth="400"/>
-        </columns>
-    </TableView>
+            <Label text="DOUREK"
+                   style="-fx-font-size: 30px; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Administrateur"
+                   style="-fx-font-size: 12px; -fx-text-fill: #BFD6E3;"/>
 
-    <GridPane hgap="10" vgap="8">
-        <Label text="Nom" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-        <TextField fx:id="nomField" prefWidth="300" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-    </GridPane>
+            <Region prefHeight="1" maxHeight="1"
+                    style="-fx-background-color: #5F8CA3;"/>
+            <Region prefHeight="10"/>
 
-    <HBox spacing="10">
-        <Button text="Ajouter" onAction="#ajouter"/>
-        <Button text="Modifier" onAction="#modifier"/>
-        <Button text="Supprimer" onAction="#supprimer"/>
-        <Button text="Vider" onAction="#vider"/>
-    </HBox>
+            <Button text="Dashboard" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
 
-    <Label fx:id="messageLabel" wrapText="true"/>
-</VBox>
+            <!-- Services : page actuelle -->
+            <Button text="Services" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: white; -fx-text-fill: #245B78;
+                           -fx-font-weight: bold; -fx-background-radius: 8; -fx-cursor: hand;"/>
+
+            <Button text="Tickets" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Guichets" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Agents" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+            <Button text="Mon profil" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: white; -fx-cursor: hand;"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            <Button text="Déconnexion" maxWidth="Infinity" prefHeight="38"
+                    style="-fx-background-color: transparent; -fx-text-fill: #F2A09A; -fx-cursor: hand;"/>
+        </VBox>
+    </left>
+
+    <!-- CONTENU -->
+    <center>
+        <VBox spacing="25" style="-fx-padding: 35;">
+
+            <Label text="Gestion des services"
+                   style="-fx-font-size: 28px; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+            <Label text="Créez, modifiez et supprimez les services de la municipalité."
+                   style="-fx-font-size: 14px; -fx-text-fill: #666666;"/>
+
+            <VBox spacing="15" VBox.vgrow="ALWAYS"
+                  style="-fx-background-color: white; -fx-padding: 30; -fx-background-radius: 12;">
+
+                <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                    <columns>
+                        <TableColumn fx:id="nomCol" text="Nom du service" prefWidth="500"/>
+                    </columns>
+                </TableView>
+
+                <Label text="Nom du service"/>
+                <TextField fx:id="nomField" promptText="Ex : État civil"/>
+
+                <HBox spacing="15">
+                    <Button text="Ajouter" onAction="#ajouter"
+                            style="-fx-background-color: #245B78; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 12 20;"/>
+                    <Button text="Modifier" onAction="#modifier"
+                            style="-fx-background-color: #245B78; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 12 20;"/>
+                    <Button text="Supprimer" onAction="#supprimer"
+                            style="-fx-background-color: #245B78; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 12 20;"/>
+                    <Button text="Vider" onAction="#vider"
+                            style="-fx-background-color: #245B78; -fx-text-fill: white;
+                                   -fx-font-weight: bold; -fx-padding: 12 20;"/>
+                </HBox>
+
+                <Label fx:id="messageLabel" wrapText="true" style="-fx-font-size: 14px;"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>
