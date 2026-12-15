@@ -53,13 +53,14 @@ public class ServiceGuichet {
     }
 
     public List<Option> listerAgents() {
-        return listerOptions("SELECT id, nom FROM utilisateur WHERE role = 'AGENT' ORDER BY nom");
+        return listerOptions("SELECT id, TRIM(COALESCE(prenom || ' ', '') || nom) "
+                + "FROM utilisateur WHERE role = 'AGENT' ORDER BY nom");
     }
 
     private boolean aDesTicketsActifs(int guichetId) {
         String existe = "SELECT 1 FROM sqlite_master WHERE type = 'table' AND name = 'ticket'";
-        String compte = "SELECT COUNT(*) FROM ticket WHERE guichet_id = ? "
-                + "AND statut IN ('EN_ATTENTE', 'EN_COURS')";
+        String compte = "SELECT COUNT(*) FROM ticket WHERE guichetId = ? "
+                + "AND statut IN ('EN_ATTENTE', 'APPELE', 'EN_COURS')";
         try (Connection con = DatabaseConnection.getConnection()) {
             try (Statement st = con.createStatement();
                  ResultSet rs = st.executeQuery(existe)) {
