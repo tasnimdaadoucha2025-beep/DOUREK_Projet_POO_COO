@@ -17,9 +17,7 @@ public class Main extends Application {
     public void start(Stage stage) throws IOException {
         DatabaseInitializer.initialize();
         // Charger le fichier FXML
-        FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/dourek/view/InscriptionView.fxml")
-        );
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/dourek/view/InscriptionView.fxml"));
 
         Parent root = loader.load();
         // Créer la scène
@@ -30,12 +28,12 @@ public class Main extends Application {
         stage.setResizable(true);
         stage.show();
         
-        Parent vueGuichets = FXMLLoader.load(
-                getClass().getResource("/dourek/view/GuichetView.fxml"));
-        Stage fenetreGuichets = new Stage();
-        fenetreGuichets.setTitle("DOUREK - Gestion des guichets");
-        fenetreGuichets.setScene(new Scene(vueGuichets));
-        fenetreGuichets.show();
+       // Parent vueGuichets = FXMLLoader.load(
+                //getClass().getResource("/dourek/view/GuichetView.fxml"));
+        //Stage fenetreGuichets = new Stage();
+       // fenetreGuichets.setTitle("DOUREK - Gestion des guichets");
+       // fenetreGuichets.setScene(new Scene(vueGuichets));
+       // fenetreGuichets.show();
     }
 
     public static void main(String[] args) {
