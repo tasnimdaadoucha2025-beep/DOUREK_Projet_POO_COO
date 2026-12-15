@@ -54,7 +54,7 @@ public class ServiceTicketAgent {
         try (Connection con = DatabaseConnection.getConnection();
              PreparedStatement ps = con.prepareStatement(sql.toString())) {
             int i = 1;
-            ps.setInt(i++, guichet.serviceId());
+            ps.setInt(i++, guichet.id());
             if (statut != null) ps.setString(i++, statut);
             if (date != null)   ps.setString(i++, date);
             try (ResultSet rs = ps.executeQuery()) {
