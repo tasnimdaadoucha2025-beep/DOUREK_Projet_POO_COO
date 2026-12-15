@@ -6,7 +6,7 @@
 
 <HBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="dourek.controller.GuichetController"
-      prefWidth="920" prefHeight="600"
+      prefWidth="920" prefHeight="720"
       style="-fx-background-color: #F4F7FA;">
 
     <VBox spacing="6" prefWidth="220" minWidth="220" style="-fx-background-color: #245B78;">
@@ -22,6 +22,8 @@
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
         <Button text="Guichets" maxWidth="Infinity" prefHeight="40"
                 style="-fx-background-color: white; -fx-text-fill: #245B78; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+        <Button text="Agents" maxWidth="Infinity" prefHeight="40" onAction="#ouvrirAgents"
+                style="-fx-background-color: transparent; -fx-text-fill: white;"/>
         <Button text="Mon profil" maxWidth="Infinity" prefHeight="40"
                 style="-fx-background-color: transparent; -fx-text-fill: white;"/>
         <Region VBox.vgrow="ALWAYS"/>
@@ -29,7 +31,7 @@
                 style="-fx-background-color: transparent; -fx-text-fill: #F2A097;"/>
     </VBox>
 
-    <VBox spacing="12" HBox.hgrow="ALWAYS">
+    <VBox spacing="8" HBox.hgrow="ALWAYS">
         <padding><Insets top="20" right="30" bottom="20" left="30"/></padding>
 
         <Label text="Gestion des guichets"
@@ -47,16 +49,18 @@
             </columns>
         </TableView>
 
-        <GridPane hgap="10" vgap="8">
-            <Label text="Numéro" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
-            <TextField fx:id="numeroField" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
-            <Label text="Nom" GridPane.columnIndex="0" GridPane.rowIndex="1"/>
-            <TextField fx:id="nomField" GridPane.columnIndex="1" GridPane.rowIndex="1"/>
-            <Label text="Service" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
-            <ComboBox fx:id="serviceBox" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="2"/>
-            <Label text="Agent" GridPane.columnIndex="0" GridPane.rowIndex="3"/>
-            <ComboBox fx:id="agentBox" prefWidth="220" GridPane.columnIndex="1" GridPane.rowIndex="3"/>
-        </GridPane>
+        <Label text="Numéro" style="-fx-text-fill: #1F2D3D; -fx-font-size: 13px;"/>
+        <TextField fx:id="numeroField" promptText="Numéro du guichet" maxWidth="Infinity"
+                   style="-fx-background-color: white; -fx-border-color: #D5DCE3; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6 10;"/>
+        <Label text="Nom" style="-fx-text-fill: #1F2D3D; -fx-font-size: 13px;"/>
+        <TextField fx:id="nomField" promptText="Nom du guichet" maxWidth="Infinity"
+                   style="-fx-background-color: white; -fx-border-color: #D5DCE3; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6 10;"/>
+        <Label text="Service" style="-fx-text-fill: #1F2D3D; -fx-font-size: 13px;"/>
+        <ComboBox fx:id="serviceBox" promptText="Choisir un service" maxWidth="Infinity"
+                   style="-fx-background-color: white; -fx-border-color: #D5DCE3; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6 10;"/>
+        <Label text="Agent" style="-fx-text-fill: #1F2D3D; -fx-font-size: 13px;"/>
+        <ComboBox fx:id="agentBox" promptText="Choisir un agent" maxWidth="Infinity"
+                   style="-fx-background-color: white; -fx-border-color: #D5DCE3; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6 10;"/>
 
         <HBox spacing="10">
             <Button text="Ajouter" onAction="#ajouter"/>
