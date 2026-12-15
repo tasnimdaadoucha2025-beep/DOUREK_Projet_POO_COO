@@ -187,6 +187,9 @@ public class ServiceTicket {
                             rs.getString("statut")));}}
         } catch (SQLException e) {throw new RuntimeException("Erreur de lecture des tickets : " + e.getMessage());}
 
+        // Classement selon la priorité des tickets
+        trierTicketsParPriorite(tickets);
+
         return tickets;
     }
     //TEMPORAIRE:à remplacer par la table service d'Eya
@@ -251,5 +254,15 @@ public class ServiceTicket {
     }
     public double obtenirPriorite(Priorisable ticket) {
         return ticket.calculerPriorite();
+    }
+    // Classement des tickets selon leur priorité
+    public void trierTicketsParPriorite(List<Ticket> tickets) {
+
+        tickets.sort((t1, t2) ->
+                Double.compare(
+                        obtenirPriorite(t2),
+                        obtenirPriorite(t1)
+                )
+        );
     }
 }
