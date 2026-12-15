@@ -1,5 +1,10 @@
 package dourek.controller;
-
+import javafx.event.ActionEvent;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.stage.Stage;
+import java.io.IOException;
 import dourek.Service.ServiceGuichet;
 import dourek.model.guichet.Guichet;
 import dourek.model.guichet.Guichet.Option;
@@ -166,5 +171,16 @@ public class GuichetController {
     private void erreur(RuntimeException e) {
         messageLabel.setText(e.getMessage());
         messageLabel.setStyle("-fx-text-fill: red;");
+    }
+    @FXML
+    private void handleTickets(ActionEvent event) {
+        try {
+            Parent root = FXMLLoader.load(
+                    getClass().getResource("/dourek.view/AdminTicketsView.fxml"));
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.getScene().setRoot(root);
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
     }
 }

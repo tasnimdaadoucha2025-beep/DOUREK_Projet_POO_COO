@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="dourek.controller.AdminTicketsController"
+            prefWidth="1000" prefHeight="600" style="-fx-background-color: #F4F7FA;">
+    <left>
+        <VBox prefWidth="220" spacing="10" style="-fx-background-color: #245B78;">
+            <padding><Insets top="30" right="15" bottom="30" left="15"/></padding>
+            <Label text="DOUREK" style="-fx-font-size: 28; -fx-font-weight: bold; -fx-text-fill: white;"/>
+            <Label text="Espace administrateur" style="-fx-text-fill: #BFD4E0;"/>
+            <Button text="Dashboard" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+            <Button text="Services" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+            <Button text="Tickets" maxWidth="Infinity" style="-fx-background-color: white; -fx-text-fill: #245B78; -fx-font-weight: bold; -fx-background-radius: 8;"/>
+            <Button text="Guichets" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+            <Button text="Mon profil" maxWidth="Infinity" style="-fx-background-color: transparent; -fx-text-fill: white;"/>
+        </VBox>
+    </left>
+    <center>
+        <VBox spacing="15">
+            <padding><Insets top="30" right="30" bottom="30" left="30"/></padding>
+            <Label text="Gestion des tickets" style="-fx-font-size: 24; -fx-font-weight: bold; -fx-text-fill: #245B78;"/>
+            <HBox spacing="10">
+                <ComboBox fx:id="serviceFiltre" promptText="Service"/>
+                <ComboBox fx:id="guichetFiltre" promptText="Guichet"/>
+            </HBox>
+            <TableView fx:id="table" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="numeroCol" text="Numéro" prefWidth="100"/>
+                    <TableColumn fx:id="citoyenCol" text="Citoyen" prefWidth="180"/>
+                    <TableColumn fx:id="serviceCol" text="Service" prefWidth="160"/>
+                    <TableColumn fx:id="dateCol" text="Date" prefWidth="120"/>
+                    <TableColumn fx:id="heureCol" text="Heure" prefWidth="90"/>
+                    <TableColumn fx:id="statutCol" text="Statut" prefWidth="120"/>
+                </columns>
+            </TableView>
+            <Label fx:id="messageLabel"/>
+        </VBox>
+    </center>
+</BorderPane>
