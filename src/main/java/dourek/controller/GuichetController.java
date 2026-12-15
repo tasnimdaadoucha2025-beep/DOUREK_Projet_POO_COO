@@ -61,12 +61,20 @@ public class GuichetController {
 
     @FXML
     private void ouvrirDashboard() {
+        ouvrirEcran("/dourek/view/DashboardView.fxml");
+    }
+
+    @FXML
+    private void ouvrirAgents() {
+        ouvrirEcran("/dourek/view/ListeAgentsView.fxml");
+    }
+
+    private void ouvrirEcran(String chemin) {
         try {
-            Parent vue = FXMLLoader.load(
-                    getClass().getResource("/dourek/view/DashboardView.fxml"));
+            Parent vue = FXMLLoader.load(getClass().getResource(chemin));
             table.getScene().setRoot(vue);
         } catch (IOException | RuntimeException e) {
-            messageLabel.setText("Impossible d'ouvrir le dashboard.");
+            messageLabel.setText("Impossible d'ouvrir cet écran.");
             messageLabel.setStyle("-fx-text-fill: red;");
         }
     }
