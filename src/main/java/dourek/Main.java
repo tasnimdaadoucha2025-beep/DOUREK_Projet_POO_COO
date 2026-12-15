@@ -29,6 +29,13 @@ public class Main extends Application {
         stage.setMaximized(true);
         stage.setResizable(true);
         stage.show();
+        
+        Parent vueGuichets = FXMLLoader.load(
+                getClass().getResource("/dourek/view/GuichetView.fxml"));
+        Stage fenetreGuichets = new Stage();
+        fenetreGuichets.setTitle("DOUREK - Gestion des guichets");
+        fenetreGuichets.setScene(new Scene(vueGuichets));
+        fenetreGuichets.show();
     }
 
     public static void main(String[] args) {

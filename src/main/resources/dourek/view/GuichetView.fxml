@@ -63,10 +63,14 @@
                    style="-fx-background-color: white; -fx-border-color: #D5DCE3; -fx-border-radius: 4; -fx-background-radius: 4; -fx-padding: 6 10;"/>
 
         <HBox spacing="10">
-            <Button text="Ajouter" onAction="#ajouter"/>
-            <Button text="Modifier" onAction="#modifier"/>
-            <Button text="Supprimer" onAction="#supprimer"/>
-            <Button text="Vider" onAction="#vider"/>
+            <Button text="Ajouter" onAction="#ajouter"
+                    style="-fx-background-color: #245B78; -fx-text-fill: white; -fx-background-radius: 6;"/>
+            <Button text="Modifier" onAction="#modifier"
+                    style="-fx-background-color: #245B78; -fx-text-fill: white; -fx-background-radius: 6;"/>
+            <Button text="Supprimer" onAction="#supprimer"
+                    style="-fx-background-color: #245B78; -fx-text-fill: white; -fx-background-radius: 6;"/>
+            <Button text="Vider" onAction="#vider"
+                    style="-fx-background-color: #245B78; -fx-text-fill: white; -fx-background-radius: 6;"/>
         </HBox>
 
         <Label fx:id="messageLabel" wrapText="true"/>
