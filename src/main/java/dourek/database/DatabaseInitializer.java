@@ -4,6 +4,7 @@ import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.sql.PreparedStatement;
 
 public class DatabaseInitializer {
 
@@ -67,6 +68,25 @@ public class DatabaseInitializer {
             stmt.execute(sqlService);
             stmt.execute(sqlGuichet);
             stmt.execute(sqlTicket);
+
+            // Services de la la municipalité (ajoutés une seule fois, sans doublons)
+            String[] servicesmunicipalite = {
+                    "État civil",
+                    "Légalisation de signature",
+                    "Copie conforme",
+                    "Certificat de résidence",
+                    "Certificat de vie",
+                    "Permis de bâtir",
+                    "Patente et taxes municipales",
+                    "Occupation du domaine public"
+            };
+            try (PreparedStatement ps = con.prepareStatement(
+                    "INSERT OR IGNORE INTO service (nom) VALUES (?)")) {
+                for (String nom : servicesmunicipalite) {
+                    ps.setString(1, nom);
+                    ps.executeUpdate();
+                }
+            }
 
             // Vérifier si la colonne prenom existe
             boolean colonnePrenomExiste = false;
