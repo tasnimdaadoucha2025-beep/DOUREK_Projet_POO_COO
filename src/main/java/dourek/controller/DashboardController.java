@@ -1,6 +1,7 @@
 package dourek.controller;
 
 import dourek.Service.DashboardService;
+import dourek.Service.Session;
 import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -35,8 +36,7 @@ public class DashboardController {
     // ---- Éléments du FXML ----
     @FXML private Label lblTotal;
     @FXML private Label lblAgents;
-    @FXML private Label lblEnAttente;
-    @FXML private Label lblTaux;
+
 
     @FXML private PieChart chartStatut;
     @FXML private BarChart<String, Number> chartService;
@@ -104,8 +104,7 @@ public class DashboardController {
             lblAgents.setText(String.valueOf(dashboardService.agentsActifs()));
             int enAttente = parStatut.getOrDefault("EN_ATTENTE", 0);
             int termines = parStatut.getOrDefault("CLOTURE", 0);
-            lblEnAttente.setText(String.valueOf(enAttente));
-            lblTaux.setText(total == 0 ? "0 %" : String.format("%.0f %%", termines * 100.0 / total));
+
 
             // Camembert
             chartStatut.setTitle(null);
@@ -369,6 +368,7 @@ public class DashboardController {
 
     @FXML
     private void deconnecter(ActionEvent event) {
+        Session.setEmailAdministrateurConnecte(null);
         NavigationAdmin.ouvrir(event, "ConnexionView.fxml");
     }
 
